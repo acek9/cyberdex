@@ -69,6 +69,26 @@ button{font:inherit;cursor:pointer}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chip{width:34px;height:34px;border-radius:50%;border:3px solid transparent}.chip.sel{border-color:#fff}
 .set h3{margin:14px 0 6px}.set button.s{padding:9px 13px;border:0;border-radius:9px;background:var(--acc);color:#1b0b3a;font-weight:700}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#2a1a4d;border:1px solid var(--acc);padding:10px 16px;border-radius:12px;z-index:9900}
+
+.modal{position:fixed;inset:0;background:#000a;z-index:9600;display:grid;place-items:center;padding:14px}
+.mbox{width:min(460px,100%);max-height:88vh;overflow:auto;background:#1b0f36;border:1px solid var(--line);border-radius:18px;padding:18px;touch-action:auto;user-select:text}
+.mbox h3{margin:0 0 10px}.mbox input,.mbox textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0c0618;color:var(--txt);font:inherit;user-select:text;touch-action:auto}
+.mbox textarea{height:240px;font-family:ui-monospace,Consolas,monospace}
+.mbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.mb{padding:10px 15px;border:0;border-radius:10px;background:#2a1a4d;color:var(--txt);font-weight:600}.mb.p{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff}.mb.d{background:#be123c;color:#fff}
+.fm{display:flex;flex-direction:column;height:100%}.fbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;border-bottom:1px solid var(--line)}
+.fbar .mb{padding:7px 10px;font-size:13px;display:inline-flex;gap:5px;align-items:center}.fbar .mb.on{background:var(--acc);color:#1b0b3a}
+.path{padding:6px 10px;color:var(--mut);font-size:13px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}.path a{color:var(--acc);cursor:pointer}
+.flist{flex:1;overflow:auto;padding:4px 6px}.fi{display:flex;align-items:center;gap:10px;padding:9px;border-radius:10px;cursor:pointer}.fi:hover{background:rgba(167,139,250,.16)}
+.fi .fic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;background:#2a1a4d;color:var(--acc);flex:none}.fi .fic.dir{color:#fbbf24}.fi .fic img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.fi .nm{flex:1;min-width:0}.fi .nm b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fi .nm small{color:var(--mut)}
+.fi .more{width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--txt);font-size:18px}.fi .more:hover{background:rgba(255,255,255,.12)}
+.empty{text-align:center;color:var(--mut);padding:36px 12px}
+.meter{padding:8px 10px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}.meter i{display:block;height:6px;background:#2a1a4d;border-radius:5px;margin-top:5px;overflow:hidden}.meter i b{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#f472b6)}
+.av{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#be185d);display:grid;place-items:center;font-size:34px;font-weight:800;overflow:hidden;flex:none}.av img{width:100%;height:100%;object-fit:cover}
+.sav{width:26px;height:26px;border-radius:50%;background:#6d28d9;display:inline-grid;place-items:center;font-size:12px;overflow:hidden;vertical-align:middle;margin-right:6px}.sav img{width:100%;height:100%;object-fit:cover}
+.pf input,.pf textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0c0618;color:var(--txt);margin:4px 0 10px;font:inherit;user-select:text;touch-action:auto}
+.pf label{color:var(--mut);font-size:13px}
 </style></head><body>
 
 <div id="login">
@@ -94,7 +114,7 @@ button{font:inherit;cursor:pointer}
 <div id="start" class="hidden">
  <input id="ssearch" placeholder="Buscar apps...">
  <div id="slist"></div>
- <div class="sfoot"><span id="suser"></span><span><button id="slock">Bloquear</button> <button id="sout">Sair</button></span></div>
+ <div class="sfoot"><span id="suser" style="display:flex;align-items:center"></span><span><button id="slock">Bloquear</button> <button id="sout">Sair</button></span></div>
 </div>
 <div id="pad" class="hidden"><div id="padarea">Deslize para mover a setinha</div>
  <div class="prow"><button id="pl">Clique</button><button id="pr">Direito</button><button id="pd">Arrastar</button></div></div>
@@ -112,6 +132,13 @@ const ICONS={
  about:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>'),
  store:ic('<path d="M4 8h16l-1 12H5zM8 8a4 4 0 0 1 8 0"/>'),
  game:ic('<path d="M7 8h10a4 4 0 0 1 4 4v3a2 2 0 0 1-3.5 1.3L16 14H8l-2.500 2.300A2 2 0 0 1 3 15v-3a4 4 0 0 1 4-4z"/><path d="M8 10.500v2M7 11.500h2"/>'),
+ folder:ic('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
+ file:ic('<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>'),
+ trash:ic('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>'),
+ user:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
+ up:ic('<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'),
+ back:ic('<path d="M15 5l-7 7 7 7"/>'),
+ plus:ic('<path d="M12 5v14M5 12h14"/>'),
  pic:ic('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/>')
 };
 const APPS=[
@@ -119,7 +146,8 @@ const APPS=[
  {id:'note',n:'Notas',c:'#f59e0b',i:'note',w:420,h:360},
  {id:'set',n:'Configurações',c:'#6366f1',i:'set',w:480,h:480},
  {id:'about',n:'Sobre o CyberDex',c:'#8b5cf6',i:'about',w:380,h:300},
- {id:'files',n:'Arquivos (v2.0)',c:'#0ea5e9',i:'files',soon:1},
+ {id:'files',n:'Arquivos',c:'#0ea5e9',i:'files',w:560,h:460},
+ {id:'prof',n:'Perfil',c:'#ec4899',i:'user',w:440,h:520},
  {id:'store',n:'Loja de apps (v4.0)',c:'#ec4899',i:'store',soon:1},
  {id:'game',n:'Jogos (v4.0)',c:'#ef4444',i:'game',soon:1},
  {id:'pic',n:'Galeria (v5.0)',c:'#14b8a6',i:'pic',soon:1}
@@ -136,6 +164,7 @@ let me=null,cfg=null;
 const saveCfg=()=>LS.set('cdx_cfg_'+me,cfg);
 async function hash(p,s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+':'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const salt=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2200)}
 
 /* ---------- login ---------- */
@@ -158,10 +187,11 @@ function logout(){wins.forEach(w=>w.el.remove());wins=[];renderTasks();$('#desk'
 function enter(u,first){
  me=u;sessionStorage.setItem('cdx_s',u);cfg=LS.get('cdx_cfg_'+u,{wall:0,acc:0,photo:null,notes:''});
  $('#login').classList.add('hidden');$('#desk').classList.remove('hidden');$('#bar').classList.remove('hidden');
- applyTheme();buildIcons();buildStart();$('#suser').textContent=u;
+ applyTheme();buildIcons();buildStart();refreshUser();
  if(first)toast('Conta criada. Bem-vindo, '+u+'!');
  if(first||!cfg.welcomed){cfg.welcomed=1;saveCfg();openApp('about')}
 }
+function refreshUser(){const n=cfg.name||me;$('#suser').innerHTML=`<span class="sav">${cfg.avatar?`<img src="${cfg.avatar}">`:esc(n[0].toUpperCase())}</span>${esc(n)}`}
 function applyTheme(){document.documentElement.style.setProperty('--acc',ACCS[cfg.acc]);$('#desk').style.background=cfg.photo?`url(${cfg.photo}) center/cover`:WALLS[cfg.wall][1]}
 
 /* ---------- desktop ---------- */
@@ -200,11 +230,88 @@ function resize(h,el){let sx,sy,ow,oh,on=false;h.addEventListener('pointerdown',
  h.addEventListener('pointermove',e=>{if(!on)return;el.style.width=Math.max(260,ow+e.clientX-sx)+'px';el.style.height=Math.max(170,oh+e.clientY-sy)+'px'});
  h.addEventListener('pointerup',()=>on=false);h.addEventListener('pointercancel',()=>on=false)}
 
+/* ---------- arquivos (IndexedDB) ---------- */
+const DB=new Promise((res,rej)=>{const r=indexedDB.open('cyberdex',1);r.onupgradeneeded=()=>{const st=r.result.createObjectStore('nodes',{keyPath:'id'});st.createIndex('u','user')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const tx=(mode,fn)=>DB.then(db=>new Promise((res,rej)=>{const t=db.transaction('nodes',mode),r=fn(t.objectStore('nodes'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}));
+const dbAll=()=>tx('readonly',st=>st.index('u').getAll(me));
+const dbPut=n=>tx('readwrite',st=>st.put(n));
+const dbDel=id=>tx('readwrite',st=>st.delete(id));
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const fmt=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(2)+' GB';
+function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox">${html}</div>`;document.body.append(m);m.addEventListener('pointerdown',e=>{if(e.target===m)m.remove()});return m}
+function ask(title,val='',ok='OK'){return new Promise(r=>{const m=modal(`<h3>${esc(title)}</h3><input value="${esc(val)}"><div class="mbtns"><button class="mb" data-k="0">Cancelar</button><button class="mb p" data-k="1">${ok}</button></div>`);const i=m.querySelector('input');setTimeout(()=>{i.focus();i.select()},40);const done=v=>{m.remove();r(v)};m.querySelector('[data-k="0"]').onclick=()=>done(null);m.querySelector('[data-k="1"]').onclick=()=>done(i.value.trim());i.onkeydown=e=>{if(e.key==='Enter')done(i.value.trim())}})}
+function confirmBox(title,txt,ok='Confirmar',danger=true){return new Promise(r=>{const m=modal(`<h3>${esc(title)}</h3><p style="color:var(--mut)">${esc(txt)}</p><div class="mbtns"><button class="mb" data-k="0">Cancelar</button><button class="mb ${danger?'d':'p'}" data-k="1">${ok}</button></div>`);m.querySelector('[data-k="0"]').onclick=()=>{m.remove();r(false)};m.querySelector('[data-k="1"]').onclick=()=>{m.remove();r(true)}})}
+async function initFs(){if(cfg.fsInit)return;for(const n of ['Documentos','Imagens','Downloads'])await dbPut({id:nid(),user:me,parent:'root',name:n,type:'dir',size:0,created:Date.now(),trashed:0});cfg.fsInit=1;saveCfg()}
+const TEXTEXT=/\.(txt|md|js|py|html|css|json|csv|log|sh|xml|ini)$/i;
+const isImg=n=>(n.mime||'').startsWith('image/');
+const isTxt=n=>(n.mime||'').startsWith('text/')||TEXTEXT.test(n.name);
+
 /* ---------- apps ---------- */
 const RENDER={
- about(b){b.innerHTML=`<div class="pad"><div class="logo"><b>${ICONS.term}</b>CyberDex</div><p class="sub">Versão 1.0 · seu desktop dentro do celular</p>
+ files(b){
+  let cwd='root',view='files',nodes=[],q=null;
+  const byId=id=>nodes.find(n=>n.id===id);
+  const kids=id=>nodes.filter(n=>n.parent===id);
+  const uniq=(par,name,self)=>{const names=new Set(nodes.filter(n=>n.parent===par&&n.id!==self&&!n.trashed).map(n=>n.name));if(!names.has(name))return name;const d=name.lastIndexOf('.'),base=d>0?name.slice(0,d):name,ext=d>0?name.slice(d):'';let i=2;while(names.has(`${base} (${i})${ext}`))i++;return `${base} (${i})${ext}`};
+  const desc=id=>{let o=[];kids(id).forEach(k=>{o.push(k);if(k.type==='dir')o=o.concat(desc(k.id))});return o};
+  const pathOf=id=>{let p=[];while(id!=='root'&&byId(id)){p.unshift(byId(id));id=byId(id).parent}return p};
+  const load=async()=>{nodes=await dbAll();draw()};
+  const save=async n=>{await dbPut(n);await load()};
+  async function addFiles(list){let rejected=0;for(const f of list){if(f.size>60*1048576){rejected++;continue}try{await dbPut({id:nid(),user:me,parent:cwd,name:uniq(cwd,f.name),type:'file',blob:f,mime:f.type,size:f.size,created:Date.now(),trashed:0})}catch{toast('Sem espaço para '+f.name);break}}if(rejected)toast('Arquivos acima de 60 MB foram ignorados.');await load()}
+  function open(n){
+   if(n.type==='dir'){cwd=n.id;draw();return}
+   if(isImg(n)){const u=URL.createObjectURL(n.blob),m=modal(`<h3>${esc(n.name)}</h3><img src="${u}" style="width:100%;border-radius:10px"><div class="mbtns"><button class="mb" data-k="d">Baixar</button><button class="mb p" data-k="c">Fechar</button></div>`);m.querySelector('[data-k=c]').onclick=()=>{m.remove();URL.revokeObjectURL(u)};m.querySelector('[data-k=d]').onclick=()=>dl(n);return}
+   if(isTxt(n)){n.blob.text().then(t=>{const m=modal(`<h3>${esc(n.name)}</h3><textarea>${esc(t)}</textarea><div class="mbtns"><button class="mb" data-k="c">Fechar</button><button class="mb p" data-k="s">Salvar</button></div>`);m.querySelector('[data-k=c]').onclick=()=>m.remove();m.querySelector('[data-k=s]').onclick=async()=>{const bl=new Blob([m.querySelector('textarea').value],{type:n.mime||'text/plain'});n.blob=bl;n.size=bl.size;await save(n);m.remove();toast('Salvo')}});return}
+   const m=modal(`<h3>${esc(n.name)}</h3><p style="color:var(--mut)">${fmt(n.size)} · sem visualizador para este tipo ainda.</p><div class="mbtns"><button class="mb" data-k="c">Fechar</button><button class="mb p" data-k="d">Baixar</button></div>`);m.querySelector('[data-k=c]').onclick=()=>m.remove();m.querySelector('[data-k=d]').onclick=()=>dl(n)}
+  function dl(n){const u=URL.createObjectURL(n.blob),a=document.createElement('a');a.href=u;a.download=n.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+  async function rename(n){const v=await ask('Renomear',n.name,'Salvar');if(v){n.name=uniq(n.parent,v.replace(/[\/]/g,'-'),n.id);await save(n)}}
+  async function trash(n){n.trashed=1;n.origParent=n.parent;await save(n);toast('Movido para a lixeira')}
+  async function restore(n){n.trashed=0;const p=byId(n.parent);if(n.parent!=='root'&&(!p||p.trashed))n.parent='root';n.name=uniq(n.parent,n.name,n.id);await save(n);toast('Restaurado')}
+  async function wipe(n){for(const d of desc(n.id))await dbDel(d.id);await dbDel(n.id);await load()}
+  function move(n){const block=new Set([n.id,...desc(n.id).map(x=>x.id)]);const dirs=nodes.filter(x=>x.type==='dir'&&!x.trashed&&!block.has(x.id)&&!pathOf(x.id).some(p=>p.trashed));const lab=d=>'/'+pathOf(d.id).map(p=>p.name).join('/');const m=modal(`<h3>Mover "${esc(n.name)}" para</h3><div id="ml"></div><div class="mbtns"><button class="mb" data-k="c">Cancelar</button></div>`);const l=m.querySelector('#ml');[{id:'root',name:'Início'},...dirs].forEach(d=>{const bt=document.createElement('button');bt.className='sitem';bt.style.width='100%';bt.innerHTML=ICONS.folder+'<span>'+esc(d.id==='root'?'Início (/)':lab(d))+'</span>';bt.onclick=async()=>{m.remove();n.parent=d.id;n.name=uniq(d.id,n.name,n.id);await save(n);toast('Movido')};l.append(bt)});m.querySelector('[data-k=c]').onclick=()=>m.remove()}
+  function menu(e,n){e.preventDefault();e.stopPropagation();const x=e.clientX||e.target.getBoundingClientRect().left,y=e.clientY||e.target.getBoundingClientRect().bottom;
+   if(view==='trash')return ctx(x,y,[['Restaurar',()=>restore(n)],['Excluir de vez',async()=>{if(await confirmBox('Excluir de vez?','Isso não tem volta.','Excluir'))wipe(n)}]]);
+   const it=[['Abrir',()=>open(n)],['Renomear',()=>rename(n)],['Mover para...',()=>move(n)]];if(n.type==='file')it.push(['Baixar',()=>dl(n)]);it.push(['Mover para a lixeira',()=>trash(n)]);ctx(x,y,it)}
+  async function draw(){
+   const inTrash=view==='trash';let list=inTrash?nodes.filter(n=>n.trashed&&!(byId(n.parent)&&byId(n.parent).trashed)):nodes.filter(n=>n.parent===cwd&&!n.trashed);
+   if(q)list=list.filter(n=>n.name.toLowerCase().includes(q.toLowerCase()));
+   list.sort((a,b)=>(a.type==='dir'?0:1)-(b.type==='dir'?0:1)||a.name.localeCompare(b.name));
+   const used=nodes.reduce((s,n)=>s+(n.size||0),0);let quota=0;try{quota=(await navigator.storage.estimate()).quota||0}catch{}
+   const pct=quota?Math.min(100,used/quota*100):0,P=pathOf(cwd);
+   b.innerHTML=`<div class="fm"><div class="fbar">${inTrash?`<button class="mb" data-a="home">${ICONS.back} Voltar</button><button class="mb d" data-a="empty">Esvaziar lixeira</button>`:`<button class="mb" data-a="upd" ${cwd==='root'?'disabled':''}>${ICONS.back}</button><button class="mb" data-a="nf">${ICONS.plus} Pasta</button><button class="mb" data-a="nt">${ICONS.plus} Texto</button><button class="mb" data-a="imp">${ICONS.up} Importar</button><button class="mb" data-a="tr">${ICONS.trash} Lixeira</button>`}<input type="file" multiple class="hidden"><input class="srch" placeholder="Buscar..." value="${esc(q||'')}" style="flex:1;min-width:90px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:#0c0618;color:var(--txt);user-select:text;touch-action:auto"></div>
+   <div class="path">${inTrash?'Lixeira':`<a data-p="root">Início</a>${P.map(p=>` / <a data-p="${p.id}">${esc(p.name)}</a>`).join('')}`}</div>
+   <div class="flist">${list.length?list.map(n=>`<div class="fi" data-id="${n.id}"><div class="fic ${n.type==='dir'?'dir':''}">${n.type==='dir'?ICONS.folder:ICONS.file}</div><div class="nm"><b>${esc(n.name)}</b><small>${n.type==='dir'?kids(n.id).filter(k=>!k.trashed).length+' itens':fmt(n.size)} · ${new Date(n.created).toLocaleDateString('pt-BR')}</small></div><button class="more" data-m="${n.id}">⋯</button></div>`).join(''):`<div class="empty">${inTrash?'A lixeira está vazia.':q?'Nada encontrado.':'Pasta vazia. Use Importar para guardar fotos e arquivos, ou crie uma pasta.'}</div>`}</div>
+   <div class="meter">Usado: ${fmt(used)}${quota?` de ~${fmt(quota)} disponíveis no navegador`:''}<i><b style="width:${Math.max(pct,used?2:0)}%"></b></i></div></div>`;
+   const fi=b.querySelector('input[type=file]');
+   b.querySelectorAll('[data-a]').forEach(x=>x.onclick=async()=>{const a=x.dataset.a;
+    if(a==='upd'){const c=byId(cwd);cwd=c?c.parent:'root';draw()}
+    if(a==='nf'){const v=await ask('Nome da pasta','Nova pasta','Criar');if(v)save({id:nid(),user:me,parent:cwd,name:uniq(cwd,v.replace(/[\/]/g,'-')),type:'dir',size:0,created:Date.now(),trashed:0})}
+    if(a==='nt'){const v=await ask('Nome do arquivo','notas.txt','Criar');if(v){const bl=new Blob([''],{type:'text/plain'});save({id:nid(),user:me,parent:cwd,name:uniq(cwd,v.replace(/[\/]/g,'-')),type:'file',blob:bl,mime:'text/plain',size:0,created:Date.now(),trashed:0})}}
+    if(a==='imp')fi.click();if(a==='tr'){view='trash';q=null;draw()}if(a==='home'){view='files';q=null;draw()}
+    if(a==='empty'){if(await confirmBox('Esvaziar a lixeira?','Tudo nela será apagado de vez.','Esvaziar')){for(const n of nodes.filter(n=>n.trashed&&!(byId(n.parent)&&byId(n.parent).trashed)))await wipe(n);toast('Lixeira esvaziada')}}});
+   fi.onchange=()=>addFiles([...fi.files]);
+   b.querySelector('.srch').oninput=e=>{q=e.target.value;clearTimeout(draw.t);draw.t=setTimeout(async()=>{const pos=e.target.selectionStart;await draw();const s=b.querySelector('.srch');s.focus();s.setSelectionRange(pos,pos)},250)};
+   b.querySelectorAll('[data-p]').forEach(a=>a.onclick=()=>{cwd=a.dataset.p;draw()});
+   b.querySelectorAll('.fi').forEach(el=>{const n=byId(el.dataset.id);el.onclick=e=>{if(e.target.closest('.more'))return;if(view==='trash'){menu(e,n);return}open(n)};el.oncontextmenu=e=>menu(e,n);el.querySelector('.more').onclick=e=>menu(e,n)})}
+  initFs().then(load)},
+ prof(b){
+  const draw=()=>{const n=cfg.name||me,u=users()[me]||{};b.innerHTML=`<div class="pad pf"><div style="display:flex;gap:14px;align-items:center;margin-bottom:12px"><div class="av">${cfg.avatar?`<img src="${cfg.avatar}">`:esc(n[0].toUpperCase())}</div><div><b style="font-size:19px">${esc(n)}</b><br><span style="color:var(--mut)">@${esc(me)}</span><br><small style="color:var(--mut)">Conta criada em ${u.created?new Date(u.created).toLocaleDateString('pt-BR'):'-'}</small></div></div>
+  <div class="row"><button class="mb p" id="ph">Trocar foto</button>${cfg.avatar?'<button class="mb" id="rp">Remover foto</button>':''}<input type="file" id="pf" accept="image/*" class="hidden"></div>
+  <label>Nome de exibição</label><input id="pn" value="${esc(cfg.name||'')}" maxlength="30" placeholder="${esc(me)}">
+  <label>Sobre mim</label><textarea id="pb" rows="3" maxlength="160">${esc(cfg.bio||'')}</textarea>
+  <button class="mb p" id="sv">Salvar perfil</button>
+  <h3 style="margin-top:20px">Segurança</h3><label>Senha atual</label><input id="o" type="password"><label>Nova senha (mínimo 6)</label><input id="n" type="password"><button class="mb" id="cp">Trocar senha</button>
+  <h3 style="margin-top:20px;color:#fda4af">Zona de perigo</h3><button class="mb d" id="del">Apagar esta conta e seus arquivos</button></div>`;
+  b.querySelector('#ph').onclick=()=>b.querySelector('#pf').click();
+  b.querySelector('#pf').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,256,256);cfg.avatar=c.toDataURL('image/jpeg',.85);saveCfg();refreshUser();draw()};im.src=URL.createObjectURL(f)};
+  const rp=b.querySelector('#rp');if(rp)rp.onclick=()=>{cfg.avatar=null;saveCfg();refreshUser();draw()};
+  b.querySelector('#sv').onclick=()=>{cfg.name=b.querySelector('#pn').value.trim();cfg.bio=b.querySelector('#pb').value.trim();saveCfg();refreshUser();draw();toast('Perfil salvo')};
+  b.querySelector('#cp').onclick=async()=>{const U=users(),r=U[me],o=b.querySelector('#o').value,nw=b.querySelector('#n').value;if(r.h!==await hash(o,r.s))return toast('Senha atual incorreta');if(nw.length<6)return toast('A nova senha precisa de 6+ caracteres');r.s=salt();r.h=await hash(nw,r.s);LS.set('cdx_users',U);toast('Senha alterada');draw()};
+  b.querySelector('#del').onclick=async()=>{if(!await confirmBox('Apagar conta?','Seus arquivos, perfil e configurações serão apagados deste aparelho. Não tem volta.','Apagar tudo'))return;const all=await dbAll();for(const n of all)await dbDel(n.id);const U=users();delete U[me];LS.set('cdx_users',U);localStorage.removeItem('cdx_cfg_'+me);logout();toast('Conta apagada')}};
+  draw()},
+ about(b){b.innerHTML=`<div class="pad"><div class="logo"><b>${ICONS.term}</b>CyberDex</div><p class="sub">Versão 2.0 · seu desktop dentro do celular</p>
  <p>Olá, <b>${me}</b>! Você está num desktop que roda no navegador. Abra o <b>menu</b> embaixo à esquerda, arraste as janelas pela barra de título e use o <b>touchpad</b> (botão da setinha na barra) para mover o cursor como num computador.</p>
- <p style="color:var(--mut)">Em breve: arquivos, perfil completo, terminal ligado aos arquivos, loja de apps e jogos.</p></div>`},
+ <p style="color:var(--mut)">Novidades da 2.0: app Arquivos (pastas, lixeira, medidor de espaço) e Perfil com foto. Em breve: terminal ligado aos arquivos, loja de apps e jogos.</p></div>`},
  note(b){b.innerHTML='<textarea class="note" placeholder="Escreva aqui. Salva sozinho."></textarea>';const t=b.firstChild;t.value=cfg.notes||'';t.oninput=()=>{cfg.notes=t.value;saveCfg()}},
  set(b){
   const draw=()=>{b.innerHTML=`<div class="pad set"><h3>Papel de parede</h3><div class="wgrid">${WALLS.map((w,i)=>`<div class="wp ${!cfg.photo&&cfg.wall===i?'sel':''}" data-w="${i}" style="background:${w[1]}" title="${w[0]}"></div>`).join('')}</div>
@@ -221,14 +328,14 @@ const RENDER={
   b.innerHTML=`<div class="app-term"><div class="out"></div><div class="ln"><span class="p">${me}@cyberdex:~$</span><input autocapitalize="off" autocomplete="off" spellcheck="false"></div></div>`;
   const out=b.querySelector('.out'),inp=b.querySelector('input'),hist=[];let hi=0;
   const pr=t=>{out.textContent+=t+'\n';out.scrollTop=out.scrollHeight};
-  pr('CyberDex Terminal 1.0 — digite help');
+  pr('CyberDex Terminal 2.0 — digite help');
   inp.addEventListener('keydown',e=>{
    if(e.key==='ArrowUp'&&hist.length){hi=Math.max(0,hi-1);inp.value=hist[hi];e.preventDefault()}
    if(e.key!=='Enter')return;const raw=inp.value.trim();inp.value='';if(!raw)return;hist.push(raw);hi=hist.length;pr(`${me}@cyberdex:~$ ${raw}`);
    const [c,...a]=raw.split(/\s+/);
-   const C={help:()=>'Comandos: help, whoami, date, echo, clear, neofetch, uname, ls, history',whoami:()=>me,date:()=>new Date().toString(),echo:()=>a.join(' '),uname:()=>'CyberDex 1.0 (navegador) web-x64',
-   ls:()=>'Desktop  Documentos  Imagens  (arquivos reais chegam na v2.0)',history:()=>hist.map((h,i)=>(i+1)+'  '+h).join('\n'),
-   neofetch:()=>`   ,--.     ${me}@cyberdex\n  / ,. \\    OS: CyberDex 1.0\n  \\ '' /    Host: seu navegador\n   '--'     Tema: Roxo Cyber\n            Janelas: ${wins.length}`,
+   const C={help:()=>'Comandos: help, whoami, date, echo, clear, neofetch, uname, ls, history',whoami:()=>me,date:()=>new Date().toString(),echo:()=>a.join(' '),uname:()=>'CyberDex 2.0 (navegador) web-x64',
+   ls:()=>'Abra o app Arquivos para ver suas pastas (o terminal conecta nelas na v3.0)',history:()=>hist.map((h,i)=>(i+1)+'  '+h).join('\n'),
+   neofetch:()=>`   ,--.     ${me}@cyberdex\n  / ,. \\    OS: CyberDex 2.0\n  \\ '' /    Host: seu navegador\n   '--'     Tema: Roxo Cyber\n            Janelas: ${wins.length}`,
    clear:()=>{out.textContent='';return null}};
    const r=C[c]?C[c]():`${c}: comando não encontrado. Digite help.`;if(r)pr(r)});
   b.onclick=()=>inp.focus();setTimeout(()=>inp.focus(),50)}
