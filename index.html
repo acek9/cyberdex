@@ -89,6 +89,10 @@ button{font:inherit;cursor:pointer}
 .sav{width:26px;height:26px;border-radius:50%;background:#6d28d9;display:inline-grid;place-items:center;font-size:12px;overflow:hidden;vertical-align:middle;margin-right:6px}.sav img{width:100%;height:100%;object-fit:cover}
 .pf input,.pf textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0c0618;color:var(--txt);margin:4px 0 10px;font:inherit;user-select:text;touch-action:auto}
 .pf label{color:var(--mut);font-size:13px}
+.ed{display:flex;flex-direction:column;height:100%}.en{margin-left:auto;color:var(--mut);font-size:13px;white-space:nowrap}
+.edw{flex:1;display:flex;min-height:0;background:#0c0618}.gut{padding:10px 8px;text-align:right;color:#6b5a99;font:14px/1.5 ui-monospace,Consolas,monospace;overflow:hidden;white-space:pre;background:#0f0820;user-select:none;min-width:34px}
+.edt{flex:1;min-width:0;border:0;outline:0;resize:none;background:transparent;color:#e9ddff;font:14px/1.5 ui-monospace,Consolas,monospace;padding:10px;white-space:pre;overflow:auto;user-select:text;touch-action:auto;tab-size:4}
+.outp{max-height:42%;overflow:auto;background:#08040f;color:#c4f1d0;font:13px/1.5 ui-monospace,Consolas,monospace;padding:8px;white-space:pre-wrap;border-top:1px solid var(--line);user-select:text;touch-action:auto}.outp:empty{display:none}.outp iframe{width:100%;height:230px;border:0;background:#fff;border-radius:8px}
 </style></head><body>
 
 <div id="login">
@@ -132,6 +136,7 @@ const ICONS={
  about:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>'),
  store:ic('<path d="M4 8h16l-1 12H5zM8 8a4 4 0 0 1 8 0"/>'),
  game:ic('<path d="M7 8h10a4 4 0 0 1 4 4v3a2 2 0 0 1-3.5 1.3L16 14H8l-2.500 2.300A2 2 0 0 1 3 15v-3a4 4 0 0 1 4-4z"/><path d="M8 10.500v2M7 11.500h2"/>'),
+ code:ic('<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>'),
  folder:ic('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
  file:ic('<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>'),
  trash:ic('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>'),
@@ -147,6 +152,7 @@ const APPS=[
  {id:'set',n:'Configurações',c:'#6366f1',i:'set',w:480,h:480},
  {id:'about',n:'Sobre o CyberDex',c:'#8b5cf6',i:'about',w:380,h:300},
  {id:'files',n:'Arquivos',c:'#0ea5e9',i:'files',w:560,h:460},
+ {id:'code',n:'Editor de código',c:'#06b6d4',i:'code',w:600,h:470},
  {id:'prof',n:'Perfil',c:'#ec4899',i:'user',w:440,h:520},
  {id:'store',n:'Loja de apps (v4.0)',c:'#ec4899',i:'store',soon:1},
  {id:'game',n:'Jogos (v4.0)',c:'#ef4444',i:'game',soon:1},
@@ -209,8 +215,8 @@ $('#sout').onclick=logout;$('#slock').onclick=logout;
 
 /* ---------- windows ---------- */
 let wins=[],z=10,uid=0;
-function openApp(id){const a=APPS.find(x=>x.id===id);if(!a||a.soon)return;
- const ex=wins.find(w=>w.id===id);if(ex){ex.el.classList.remove('hidden');focus(ex);return}
+function openApp(id,params){const a=APPS.find(x=>x.id===id);if(!a||a.soon)return;
+ const ex=wins.find(w=>w.id===id);if(ex){ex.el.classList.remove('hidden');focus(ex);if(params&&ex.load)ex.load(params);return}
  const el=document.createElement('div');el.className='win';const dw=innerWidth,dh=innerHeight-54;
  const w=Math.min(a.w,dw-16),h=Math.min(a.h,dh-16);el.style.cssText=`width:${w}px;height:${h}px;left:${Math.max(8,(dw-w)/2+wins.length*24)}px;top:${Math.max(8,(dh-h)/2+wins.length*24)}px`;
  el.innerHTML=`<div class="tb"><span class="ib" style="width:22px;height:22px;font-size:13px;border-radius:7px;background:${a.c}">${ICONS[a.i]}</span><span class="t">${a.n}</span><button class="wb" data-a="min">${ic('<path d="M5 12h14"/>')}</button><button class="wb" data-a="max">${ic('<rect x="5" y="5" width="14" height="14" rx="2"/>')}</button><button class="wb x" data-a="x">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div><div class="body"></div><div class="rs"></div>`;
@@ -219,7 +225,7 @@ function openApp(id){const a=APPS.find(x=>x.id===id);if(!a||a.soon)return;
  el.querySelectorAll('.wb').forEach(b=>b.onclick=()=>{const k=b.dataset.a;if(k==='x')close(W);if(k==='min'){el.classList.add('hidden');renderTasks()}if(k==='max')el.classList.toggle('max')});
  drag(el.querySelector('.tb'),el);resize(el.querySelector('.rs'),el);
  el.querySelector('.tb').ondblclick=e=>{if(!e.target.closest('.wb'))el.classList.toggle('max')};
- RENDER[id](el.querySelector('.body'),W);focus(W)}
+ RENDER[id](el.querySelector('.body'),W,params);focus(W)}
 function focus(W){z++;W.el.style.zIndex=z;wins.forEach(w=>w.el.classList.toggle('focus',w===W));W.focused=true;wins.forEach(w=>w.act=w===W);renderTasks()}
 function close(W){W.el.remove();wins=wins.filter(w=>w!==W);renderTasks()}
 function renderTasks(){const t=$('#tasks');t.innerHTML='';wins.forEach(w=>{const b=document.createElement('button');b.className='task'+(w.act&&!w.el.classList.contains('hidden')?' act':'');b.innerHTML=`<span style="color:${w.app.c}">${ICONS[w.app.i]}</span>${w.app.n}`;b.onclick=()=>{if(w.el.classList.contains('hidden')){w.el.classList.remove('hidden');focus(w)}else if(w.act)(w.el.classList.add('hidden'),renderTasks());else focus(w)};t.append(b)})}
@@ -246,8 +252,52 @@ const TEXTEXT=/\.(txt|md|js|py|html|css|json|csv|log|sh|xml|ini)$/i;
 const isImg=n=>(n.mime||'').startsWith('image/');
 const isTxt=n=>(n.mime||'').startsWith('text/')||TEXTEXT.test(n.name);
 
+/* ---------- v3: sistema de arquivos compartilhado, execução de código ---------- */
+const ROOT={id:'root',type:'dir',name:'',parent:'root'};
+const FSX={
+ byId:(N,id)=>id==='root'?ROOT:N.find(n=>n.id===id),
+ kid:(N,pid,name)=>N.find(n=>n.parent===pid&&!n.trashed&&n.name===name),
+ kids:(N,pid)=>N.filter(n=>n.parent===pid&&!n.trashed).sort((a,b)=>(a.type==='dir'?0:1)-(b.type==='dir'?0:1)||a.name.localeCompare(b.name)),
+ resolve(N,cwd,p){let cur=(p[0]==='/'||p[0]==='~')?ROOT:(FSX.byId(N,cwd)||ROOT);const parts=p.replace(/^~/,'').split('/').filter(x=>x&&x!=='.');for(const s of parts){if(cur.type!=='dir')return null;if(s==='..'){cur=cur.id==='root'?ROOT:(FSX.byId(N,cur.parent)||ROOT);continue}const k=FSX.kid(N,cur.id,s);if(!k)return null;cur=k}return cur},
+ split(N,cwd,p){const parts=p.split('/');let name=parts.pop();while(name===''&&parts.length)name=parts.pop();if(!name||name==='.'||name==='..')return null;const dp=parts.join('/');const d=dp===''?(p[0]==='/'?ROOT:FSX.byId(N,cwd)||ROOT):FSX.resolve(N,cwd,dp);if(!d||d.type!=='dir')return null;return {parent:d.id,name}},
+ path(N,id){let p=[];while(id!=='root'){const n=N.find(x=>x.id===id);if(!n)break;p.unshift(n.name);id=n.parent}return p.length?'/'+p.join('/'):''},
+ mk(parent,name,type,blob){return {id:nid(),user:me,parent,name,type,blob:blob||null,mime:type==='file'?'text/plain':'',size:blob?blob.size:0,created:Date.now(),trashed:0}},
+ async write(N,parent,name,text,append){const ex=FSX.kid(N,parent,name);if(ex&&ex.type==='dir')throw new Error(name+': é uma pasta');if(ex){const old=append?await ex.blob.text():'';const bl=new Blob([old+text],{type:ex.mime||'text/plain'});ex.blob=bl;ex.size=bl.size;await dbPut(ex);return ex}const n=FSX.mk(parent,name,'file',new Blob([text],{type:'text/plain'}));await dbPut(n);N.push(n);return n}
+};
+function runJS(code){return new Promise(res=>{const src="onmessage=function(e){var out=[];var f=function(){var a=[].slice.call(arguments).map(function(x){try{return typeof x==='object'?JSON.stringify(x):String(x)}catch(_){return String(x)}});out.push(a.join(' '))};var con={log:f,error:f,warn:f,info:f};try{var r=new Function('console',e.data)(con);if(r!==undefined)out.push(String(r))}catch(err){out.push('Erro: '+err.message)}postMessage(out.join(String.fromCharCode(10)))}";
+ const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));let w;try{w=new Worker(url)}catch(e){return res('Não consegui iniciar o executor: '+e.message)}
+ const t=setTimeout(()=>{w.terminate();res('Tempo esgotado (5s). Código parado.')},5000);w.onmessage=e=>{clearTimeout(t);w.terminate();URL.revokeObjectURL(url);res(e.data||'(sem saída)')};w.onerror=e=>{clearTimeout(t);w.terminate();res('Erro: '+e.message)};w.postMessage(code)})}
+let _py=null;
+function getPy(){if(_py)return _py;_py=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=()=>loadPyodide().then(res,rej);s.onerror=()=>{_py=null;rej(new Error('sem internet'))};document.head.append(s)});return _py}
+async function runPy(code){let py;try{py=await getPy()}catch(e){return 'Não consegui carregar o Python ('+e.message+').'}let out='';py.setStdout({batched:s=>out+=s+'\n'});py.setStderr({batched:s=>out+=s+'\n'});try{const r=await py.runPythonAsync(code);if(r!==undefined&&r!==null&&out==='')out+=String(r)+'\n'}catch(e){out+=String(e.message).split('\n').slice(-4).join('\n')+'\n'}return out.trim()||'(sem saída)'}
+
 /* ---------- apps ---------- */
 const RENDER={
+ code(b,W,p){
+  let cur=null,dirty=false;
+  b.innerHTML=`<div class="ed"><div class="fbar"><button class="mb" data-a="new">Novo</button><button class="mb" data-a="open">Abrir</button><button class="mb p" data-a="save">Salvar</button><button class="mb" data-a="run">▶ Executar</button><span class="en"></span></div><div class="edw"><div class="gut">1</div><textarea class="edt" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" placeholder="Escreva seu código aqui. Salve e use Executar (.js, .py ou .html)."></textarea></div><div class="outp"></div></div>`;
+  const t=b.querySelector('.edt'),g=b.querySelector('.gut'),en=b.querySelector('.en'),op=b.querySelector('.outp');
+  const title=()=>{en.textContent=(cur?cur.name:'sem nome')+(dirty?' •':'');W.el.querySelector('.t').textContent='Editor de código'+(cur?' — '+cur.name:'')};
+  const gut=()=>{const n=t.value.split('\n').length;g.textContent=Array.from({length:n},(_,i)=>i+1).join('\n')};
+  t.addEventListener('input',()=>{dirty=true;gut();title()});
+  t.addEventListener('scroll',()=>{g.scrollTop=t.scrollTop});
+  t.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=t.selectionStart;t.value=t.value.slice(0,s)+'    '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+4;t.dispatchEvent(new Event('input'))}if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();save()}});
+  const guard=async()=>!dirty||await confirmBox('Descartar alterações?','Você tem mudanças que não foram salvas.','Descartar');
+  async function load(pp){if(!pp||!pp.id)return;if(!await guard())return;const N=await dbAll(),n=N.find(x=>x.id===pp.id);if(!n||n.type!=='file')return toast('Arquivo não encontrado');try{t.value=await n.blob.text()}catch(_e){return toast('Não consegui abrir este arquivo')}cur=n;dirty=false;op.innerHTML='';gut();title();t.focus()}
+  W.load=load;
+  async function save(){const text=t.value;const N=await dbAll();
+   if(!cur){const nm=await ask('Nome do arquivo','programa.py','Salvar');if(!nm)return false;const name=nm.replace(/[\/]/g,'-');const ex=FSX.kid(N,'root',name);if(ex&&!await confirmBox('Substituir?',name+' já existe no Início.','Substituir'))return false;cur=await FSX.write(N,'root',name,text,false)}
+   else{const live=N.find(x=>x.id===cur.id);if(!live||live.trashed){cur=await FSX.write(N,'root',cur.name,text,false)}else{const bl=new Blob([text],{type:live.mime||'text/plain'});live.blob=bl;live.size=bl.size;await dbPut(live);cur=live}}
+   dirty=false;title();toast('Salvo');return true}
+  async function run(){if(!cur||dirty){if(!await save())return}const ext=(cur.name.split('.').pop()||'').toLowerCase();op.textContent='';
+   if(ext==='html'||ext==='htm'){op.innerHTML='<iframe sandbox="allow-scripts"></iframe>';op.querySelector('iframe').srcdoc=t.value;return}
+   if(ext==='js'){op.textContent='Executando...';op.textContent=await runJS(t.value);return}
+   if(ext==='py'){op.textContent='Executando (o Python demora um pouco na primeira vez)...';op.textContent=await runPy(t.value);return}
+   op.textContent='Só dá para executar arquivos .js, .py e .html.'}
+  async function openPick(){if(!await guard())return;const N=await dbAll();const files=N.filter(n=>n.type==='file'&&!n.trashed&&isTxt(n));const m=modal(`<h3>Abrir arquivo</h3><div id="pl"></div><div class="mbtns"><button class="mb" data-k="c">Cancelar</button></div>`);const l=m.querySelector('#pl');if(!files.length)l.innerHTML='<p style="color:var(--mut)">Nenhum arquivo de texto ainda. Use Novo, ou crie no app Arquivos ou no Terminal.</p>';files.forEach(n=>{const bt=document.createElement('button');bt.className='sitem';bt.style.width='100%';bt.innerHTML=ICONS.file+'<span>'+esc(FSX.path(N,n.parent)+'/'+n.name)+'</span>';bt.onclick=()=>{m.remove();dirty=false;load({id:n.id})};l.append(bt)});m.querySelector('[data-k=c]').onclick=()=>m.remove()}
+  b.querySelectorAll('[data-a]').forEach(x=>x.onclick=async()=>{const a=x.dataset.a;if(a==='new'){if(!await guard())return;cur=null;dirty=false;t.value='';op.innerHTML='';gut();title();t.focus()}if(a==='open')openPick();if(a==='save')save();if(a==='run')run()});
+  gut();title();if(p)load(p)},
+
  files(b){
   let cwd='root',view='files',nodes=[],q=null;
   const byId=id=>nodes.find(n=>n.id===id);
@@ -261,7 +311,7 @@ const RENDER={
   function open(n){
    if(n.type==='dir'){cwd=n.id;draw();return}
    if(isImg(n)){const u=URL.createObjectURL(n.blob),m=modal(`<h3>${esc(n.name)}</h3><img src="${u}" style="width:100%;border-radius:10px"><div class="mbtns"><button class="mb" data-k="d">Baixar</button><button class="mb p" data-k="c">Fechar</button></div>`);m.querySelector('[data-k=c]').onclick=()=>{m.remove();URL.revokeObjectURL(u)};m.querySelector('[data-k=d]').onclick=()=>dl(n);return}
-   if(isTxt(n)){n.blob.text().then(t=>{const m=modal(`<h3>${esc(n.name)}</h3><textarea>${esc(t)}</textarea><div class="mbtns"><button class="mb" data-k="c">Fechar</button><button class="mb p" data-k="s">Salvar</button></div>`);m.querySelector('[data-k=c]').onclick=()=>m.remove();m.querySelector('[data-k=s]').onclick=async()=>{const bl=new Blob([m.querySelector('textarea').value],{type:n.mime||'text/plain'});n.blob=bl;n.size=bl.size;await save(n);m.remove();toast('Salvo')}});return}
+   if(isTxt(n)){n.blob.text().then(t=>{const m=modal(`<h3>${esc(n.name)}</h3><textarea>${esc(t)}</textarea><div class="mbtns"><button class="mb" data-k="c">Fechar</button><button class="mb" data-k="e">Abrir no Editor</button><button class="mb p" data-k="s">Salvar</button></div>`);m.querySelector('[data-k=c]').onclick=()=>m.remove();m.querySelector('[data-k=e]').onclick=()=>{m.remove();openApp('code',{id:n.id})};m.querySelector('[data-k=s]').onclick=async()=>{const bl=new Blob([m.querySelector('textarea').value],{type:n.mime||'text/plain'});n.blob=bl;n.size=bl.size;await save(n);m.remove();toast('Salvo')}});return}
    const m=modal(`<h3>${esc(n.name)}</h3><p style="color:var(--mut)">${fmt(n.size)} · sem visualizador para este tipo ainda.</p><div class="mbtns"><button class="mb" data-k="c">Fechar</button><button class="mb p" data-k="d">Baixar</button></div>`);m.querySelector('[data-k=c]').onclick=()=>m.remove();m.querySelector('[data-k=d]').onclick=()=>dl(n)}
   function dl(n){const u=URL.createObjectURL(n.blob),a=document.createElement('a');a.href=u;a.download=n.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
   async function rename(n){const v=await ask('Renomear',n.name,'Salvar');if(v){n.name=uniq(n.parent,v.replace(/[\/]/g,'-'),n.id);await save(n)}}
@@ -309,9 +359,9 @@ const RENDER={
   b.querySelector('#cp').onclick=async()=>{const U=users(),r=U[me],o=b.querySelector('#o').value,nw=b.querySelector('#n').value;if(r.h!==await hash(o,r.s))return toast('Senha atual incorreta');if(nw.length<6)return toast('A nova senha precisa de 6+ caracteres');r.s=salt();r.h=await hash(nw,r.s);LS.set('cdx_users',U);toast('Senha alterada');draw()};
   b.querySelector('#del').onclick=async()=>{if(!await confirmBox('Apagar conta?','Seus arquivos, perfil e configurações serão apagados deste aparelho. Não tem volta.','Apagar tudo'))return;const all=await dbAll();for(const n of all)await dbDel(n.id);const U=users();delete U[me];LS.set('cdx_users',U);localStorage.removeItem('cdx_cfg_'+me);logout();toast('Conta apagada')}};
   draw()},
- about(b){b.innerHTML=`<div class="pad"><div class="logo"><b>${ICONS.term}</b>CyberDex</div><p class="sub">Versão 2.0 · seu desktop dentro do celular</p>
+ about(b){b.innerHTML=`<div class="pad"><div class="logo"><b>${ICONS.term}</b>CyberDex</div><p class="sub">Versão 3.0 · seu desktop dentro do celular</p>
  <p>Olá, <b>${me}</b>! Você está num desktop que roda no navegador. Abra o <b>menu</b> embaixo à esquerda, arraste as janelas pela barra de título e use o <b>touchpad</b> (botão da setinha na barra) para mover o cursor como num computador.</p>
- <p style="color:var(--mut)">Novidades da 2.0: app Arquivos (pastas, lixeira, medidor de espaço) e Perfil com foto. Em breve: terminal ligado aos arquivos, loja de apps e jogos.</p></div>`},
+ <p style="color:var(--mut)">Novidades da 3.0: Terminal ligado às suas pastas (ls, cd, mkdir, cat, cp, mv, rm, nano, node, python...) e Editor de código com botão Executar. Em breve: loja de apps e jogos, galeria e backup.</p></div>`},
  note(b){b.innerHTML='<textarea class="note" placeholder="Escreva aqui. Salva sozinho."></textarea>';const t=b.firstChild;t.value=cfg.notes||'';t.oninput=()=>{cfg.notes=t.value;saveCfg()}},
  set(b){
   const draw=()=>{b.innerHTML=`<div class="pad set"><h3>Papel de parede</h3><div class="wgrid">${WALLS.map((w,i)=>`<div class="wp ${!cfg.photo&&cfg.wall===i?'sel':''}" data-w="${i}" style="background:${w[1]}" title="${w[0]}"></div>`).join('')}</div>
@@ -325,20 +375,66 @@ const RENDER={
   b.querySelector('#f').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const k=Math.min(1,1280/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{cfg.photo=c.toDataURL('image/jpeg',.8);saveCfg();applyTheme();draw()}catch{toast('Foto grande demais para guardar.')}};im.src=URL.createObjectURL(f)}};
   draw()},
  term(b){
-  b.innerHTML=`<div class="app-term"><div class="out"></div><div class="ln"><span class="p">${me}@cyberdex:~$</span><input autocapitalize="off" autocomplete="off" spellcheck="false"></div></div>`;
-  const out=b.querySelector('.out'),inp=b.querySelector('input'),hist=[];let hi=0;
+  b.innerHTML=`<div class="app-term"><div class="out"></div><div class="ln"><span class="p"></span><input autocapitalize="off" autocomplete="off" spellcheck="false"></div></div>`;
+  const out=b.querySelector('.out'),inp=b.querySelector('input'),ps=b.querySelector('.p'),hist=[];let hi=0,cwd='root',N=[],busy=false;
   const pr=t=>{out.textContent+=t+'\n';out.scrollTop=out.scrollHeight};
-  pr('CyberDex Terminal 2.0 — digite help');
-  inp.addEventListener('keydown',e=>{
-   if(e.key==='ArrowUp'&&hist.length){hi=Math.max(0,hi-1);inp.value=hist[hi];e.preventDefault()}
-   if(e.key!=='Enter')return;const raw=inp.value.trim();inp.value='';if(!raw)return;hist.push(raw);hi=hist.length;pr(`${me}@cyberdex:~$ ${raw}`);
-   const [c,...a]=raw.split(/\s+/);
-   const C={help:()=>'Comandos: help, whoami, date, echo, clear, neofetch, uname, ls, history',whoami:()=>me,date:()=>new Date().toString(),echo:()=>a.join(' '),uname:()=>'CyberDex 2.0 (navegador) web-x64',
-   ls:()=>'Abra o app Arquivos para ver suas pastas (o terminal conecta nelas na v3.0)',history:()=>hist.map((h,i)=>(i+1)+'  '+h).join('\n'),
-   neofetch:()=>`   ,--.     ${me}@cyberdex\n  / ,. \\    OS: CyberDex 2.0\n  \\ '' /    Host: seu navegador\n   '--'     Tema: Roxo Cyber\n            Janelas: ${wins.length}`,
-   clear:()=>{out.textContent='';return null}};
-   const r=C[c]?C[c]():`${c}: comando não encontrado. Digite help.`;if(r)pr(r)});
-  b.onclick=()=>inp.focus();setTimeout(()=>inp.focus(),50)}
+  const prompt=()=>{ps.textContent=`${me}@cyberdex:~${FSX.path(N,cwd)}$`};
+  const tok=s=>{const r=[],re=/"([^"]*)"|'([^']*)'|(\S+)/g;let m;while((m=re.exec(s)))r.push(m[1]!==undefined?m[1]:m[2]!==undefined?m[2]:m[3]);return r};
+  const flags=a=>({f:a.filter(x=>/^-[a-zA-Z]+$/.test(x)).join('').replace(/-/g,''),r:a.filter(x=>!/^-[a-zA-Z]+$/.test(x))});
+  const txtOf=async n=>{if(n.type==='dir')throw new Error(n.name+': é uma pasta');if(!isTxt(n))throw new Error(n.name+': não é um arquivo de texto');return n.blob.text()};
+  const need=(n,p)=>{if(!n)throw new Error(p+': arquivo ou pasta não encontrada');return n};
+  function sub(n){return FSX.kids(N,n.id)}
+  async function copyNode(n,parent,name){const c=FSX.mk(parent,name,n.type,n.blob);c.mime=n.mime;c.size=n.size;await dbPut(c);N.push(c);if(n.type==='dir')for(const k of sub(n))await copyNode(k,c.id,k.name)}
+  function tree(n,pre){let o='';const ks=sub(n);ks.forEach((k,i)=>{const last=i===ks.length-1;o+=pre+(last?'└── ':'├── ')+k.name+(k.type==='dir'?'/':'')+'\n';if(k.type==='dir')o+=tree(k,pre+(last?'    ':'│   '))});return o}
+  function find(n,q,base,acc){sub(n).forEach(k=>{const p=base+'/'+k.name;if(k.name.toLowerCase().includes(q))acc.push(p+(k.type==='dir'?'/':''));if(k.type==='dir')find(k,q,p,acc)})}
+  async function exec(c,a){
+   const {f,r}=flags(a);
+   switch(c){
+   case 'help':return `Arquivos:  pwd, ls [-l], cd, mkdir [-p], touch, cat, rm [-r], cp [-r], mv, tree, find, grep, wc\nTexto:     echo texto > arq  (use espaços ao redor do > ou >>)\nCódigo:    nano arq (abre o Editor), node arq.js, python arq.py\nSistema:   df, whoami, date, uname, neofetch, history, clear\nObs: rm manda para a lixeira (dá para restaurar no app Arquivos).`;
+   case 'pwd':return FSX.path(N,cwd)||'/';
+   case 'whoami':return me;
+   case 'date':return new Date().toString();
+   case 'uname':return 'CyberDex 3.0 (navegador) web-x64';
+   case 'echo':return a.join(' ');
+   case 'history':return hist.map((h,i)=>(i+1)+'  '+h).join('\n');
+   case 'clear':out.textContent='';return null;
+   case 'neofetch':{const used=N.reduce((s,n)=>s+(n.size||0),0);return `   ,--.     ${me}@cyberdex\n  / ,. \\    OS: CyberDex 3.0\n  \\ '' /    Host: seu navegador\n   '--'     Tema: Roxo Cyber\n            Arquivos: ${N.filter(n=>!n.trashed&&n.type==='file').length} (${fmt(used)})\n            Janelas: ${wins.length}`}
+   case 'df':{const used=N.reduce((s,n)=>s+(n.size||0),0);let q=0;try{q=(await navigator.storage.estimate()).quota||0}catch(_e){}return `Usado: ${fmt(used)}`+(q?` de ~${fmt(q)} (limite do navegador)`:'')}
+   case 'ls':{const targets=r.length?r:['.'];let o=[];for(const p of targets){const n=need(FSX.resolve(N,cwd,p),p);if(targets.length>1&&n.type==='dir')o.push(p+':');if(n.type==='file'){o.push(n.name);continue}const ks=sub(n);o.push(f.includes('l')?ks.map(k=>`${k.type==='dir'?'d':'-'}  ${String(k.type==='dir'?sub(k).length+' itens':fmt(k.size)).padStart(10)}  ${new Date(k.created).toLocaleDateString('pt-BR')}  ${k.name}${k.type==='dir'?'/':''}`).join('\n')||'(vazia)':ks.map(k=>k.name+(k.type==='dir'?'/':'')).join('   ')||'(vazia)')}return o.join('\n')}
+   case 'cd':{const n=need(FSX.resolve(N,cwd,r[0]||'~'),r[0]);if(n.type!=='dir')throw new Error(r[0]+': não é uma pasta');cwd=n.id;return null}
+   case 'mkdir':{if(!r.length)throw new Error('uso: mkdir [-p] nome');for(const p of r){if(f.includes('p')){let cur=p[0]==='/'?'root':cwd;for(const s of p.split('/').filter(Boolean)){let k=FSX.kid(N,cur,s);if(!k){k=FSX.mk(cur,s,'dir');await dbPut(k);N.push(k)}else if(k.type!=='dir')throw new Error(s+': já existe como arquivo');cur=k.id}continue}const sp=need(FSX.split(N,cwd,p),p);if(FSX.kid(N,sp.parent,sp.name))throw new Error(p+': já existe');const d=FSX.mk(sp.parent,sp.name,'dir');await dbPut(d);N.push(d)}return null}
+   case 'touch':{if(!r.length)throw new Error('uso: touch arquivo');for(const p of r){const sp=need(FSX.split(N,cwd,p),p);if(!FSX.kid(N,sp.parent,sp.name))await FSX.write(N,sp.parent,sp.name,'',false)}return null}
+   case 'cat':{if(!r.length)throw new Error('uso: cat arquivo');let o=[];for(const p of r)o.push(await txtOf(need(FSX.resolve(N,cwd,p),p)));return o.join('\n').replace(/\n$/,'')}
+   case 'grep':{if(r.length<2)throw new Error('uso: grep palavra arquivo');const t=await txtOf(need(FSX.resolve(N,cwd,r[1]),r[1]));const o=t.split('\n').map((l,i)=>[i+1,l]).filter(x=>x[1].toLowerCase().includes(r[0].toLowerCase())).map(x=>x[0]+': '+x[1]);return o.join('\n')||'(nada encontrado)'}
+   case 'wc':{const t=await txtOf(need(FSX.resolve(N,cwd,r[0]||''),r[0]||'?'));return `${t?t.split('\n').length:0} linhas  ${t.split(/\s+/).filter(Boolean).length} palavras  ${t.length} caracteres`}
+   case 'rm':{if(!r.length)throw new Error('uso: rm [-r] nome');for(const p of r){const n=need(FSX.resolve(N,cwd,p),p);if(n.id==='root')throw new Error('não dá para remover o início');if(n.type==='dir'&&!f.includes('r'))throw new Error(p+': é uma pasta (use rm -r)');n.trashed=1;n.origParent=n.parent;await dbPut(n)}return 'Movido para a lixeira.'}
+   case 'mv':case 'cp':{if(r.length!==2)throw new Error('uso: '+c+(c==='cp'?' [-r]':'')+' origem destino');const s=need(FSX.resolve(N,cwd,r[0]),r[0]);if(s.id==='root')throw new Error('origem inválida');if(c==='cp'&&s.type==='dir'&&!f.includes('r'))throw new Error(r[0]+': é uma pasta (use cp -r)');
+    const d=FSX.resolve(N,cwd,r[1]);let parent,name;if(d&&d.type==='dir'){parent=d.id;name=s.name}else{const sp=need(FSX.split(N,cwd,r[1]),r[1]);parent=sp.parent;name=sp.name}
+    if(s.type==='dir'){let x=parent;while(x!=='root'){if(x===s.id)throw new Error('não dá para colocar uma pasta dentro dela mesma');const nx=FSX.byId(N,x);x=nx?nx.parent:'root'}}
+    const ex=FSX.kid(N,parent,name);if(ex&&ex.id!==s.id)throw new Error(name+': já existe no destino');
+    if(c==='mv'){s.parent=parent;s.name=name;await dbPut(s)}else await copyNode(s,parent,name);return null}
+   case 'tree':{const n=need(FSX.resolve(N,cwd,r[0]||'.'),r[0]);return (n.id==='root'?'~':n.name)+'\n'+(tree(n,'')||'(vazia)').replace(/\n$/,'')}
+   case 'find':{if(!r.length)throw new Error('uso: find parte-do-nome');const acc=[];find(FSX.byId(N,cwd)||ROOT,r[0].toLowerCase(),FSX.path(N,cwd),acc);return acc.join('\n')||'(nada encontrado)'}
+   case 'nano':case 'edit':case 'code':{if(!r[0])throw new Error('uso: nano arquivo');let n=FSX.resolve(N,cwd,r[0]);if(!n){const sp=need(FSX.split(N,cwd,r[0]),r[0]);n=await FSX.write(N,sp.parent,sp.name,'',false)}if(n.type==='dir')throw new Error(r[0]+': é uma pasta');openApp('code',{id:n.id});return 'Abrindo '+n.name+' no Editor de código...'}
+   case 'node':case 'js':{const n=need(FSX.resolve(N,cwd,r[0]||''),r[0]||'?');return await runJS(await txtOf(n))}
+   case 'python':case 'python3':{const n=need(FSX.resolve(N,cwd,r[0]||''),r[0]||'?');const code=await txtOf(n);pr('(carregando Python na primeira vez, pode demorar alguns segundos)');return await runPy(code)}
+   default:throw new Error(c+': comando não encontrado. Digite help.')}
+  }
+  async function run(raw){
+   const t=tok(raw);if(!t.length)return;let red=null,app=false;const ri=t.findIndex(x=>x==='>'||x==='>>');
+   if(ri>=0){app=t[ri]==='>>';red=t[ri+1];if(!red){pr('erro: falta o nome do arquivo depois de '+t[ri]);return}t.splice(ri,2)}
+   const c=t.shift();N=await dbAll();
+   try{const res=await exec(c,t);
+    if(red!==null){if(res===null||res===undefined){pr('erro: este comando não gera texto para guardar');return}const sp=FSX.split(N,cwd,red);if(!sp)throw new Error(red+': caminho inválido');await FSX.write(N,sp.parent,sp.name,res+'\n',app)}
+    else if(res)pr(res)}
+   catch(e){pr(String(e.message||e))}
+   N=await dbAll();if(!FSX.byId(N,cwd)||FSX.byId(N,cwd).trashed)cwd='root';prompt()}
+  inp.addEventListener('keydown',async e=>{
+   if(e.key==='ArrowUp'&&hist.length){hi=Math.max(0,hi-1);inp.value=hist[hi];e.preventDefault();return}
+   if(e.key==='ArrowDown'&&hist.length){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||'';e.preventDefault();return}
+   if(e.key!=='Enter'||busy)return;const raw=inp.value.trim();inp.value='';if(!raw)return;hist.push(raw);hi=hist.length;pr(`${ps.textContent} ${raw}`);busy=true;await run(raw);busy=false});
+  b.onclick=()=>inp.focus();
+  initFs().then(dbAll).then(x=>{N=x;prompt();pr('CyberDex Terminal 3.0 — digite help');setTimeout(()=>inp.focus(),50)})}
 };
 
 /* ---------- clock ---------- */
