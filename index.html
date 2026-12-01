@@ -98,8 +98,21 @@ button{font:inherit;cursor:pointer}
 .pl{display:flex;flex-direction:column;height:100%}.plstage{padding:10px;text-align:center;background:#0c0618;min-height:90px}.pm{width:100%;max-height:300px;border-radius:10px;margin-top:8px;background:#000}.pt{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.muted2{color:var(--mut);padding:18px 0}.plist{flex:1;overflow:auto;padding:4px 6px}
 .ie{display:flex;flex-direction:column;height:100%}.iew{flex:1;min-height:110px;display:grid;place-items:center;background:repeating-conic-gradient(#1b0f36 0 25%,#150b2b 0 50%) 0 0/20px 20px;overflow:hidden;position:relative}.iev{touch-action:none;display:none}.iph{color:var(--mut);position:absolute}.iet{max-height:46%;overflow:auto;padding:8px 10px;border-top:1px solid var(--line)}
 .sl{display:grid;grid-template-columns:104px 1fr 38px;gap:8px;align-items:center;font-size:13px;margin:4px 0}.sl input{width:100%;touch-action:auto}.sv{text-align:right;color:var(--mut)}
-</style></head><body>
 
+/* landscape desktop + internal browser */
+#screen{position:fixed;inset:0;width:100vw;height:100dvh;overflow:hidden;background:var(--bg)}
+#screen.force-land{width:100dvh;height:100vw;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}
+#screen.force-land #desk{bottom:54px}
+.browser-app{display:flex;flex-direction:column;height:100%;min-height:0}
+.browserbar{display:flex;gap:5px;align-items:center;padding:7px;background:rgba(40,22,80,.45);border-bottom:1px solid var(--line)}
+.browserbar button{border:1px solid var(--line);border-radius:8px;background:#2a1a4d;color:var(--txt);padding:8px 10px;white-space:nowrap}
+.browserbar input{min-width:0;flex:1;padding:9px;border-radius:9px;border:1px solid var(--line);background:#0c0618;color:var(--txt);font-size:14px;user-select:text;touch-action:auto}
+.bhint{padding:6px 10px;color:var(--mut);font-size:12px;border-bottom:1px solid var(--line)}
+.bframe{flex:1;min-height:0;width:100%;border:0;background:#fff}
+
+.webapp{display:flex;flex-direction:column;height:100%;min-height:0;background:#fff}.webbar{display:flex;gap:5px;align-items:center;padding:7px;background:#21143a;border-bottom:1px solid var(--line)}.webbar button{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#352254;color:#f1e9ff;white-space:nowrap}.webbar input{flex:1;min-width:0;padding:9px;border-radius:9px;border:1px solid var(--line);background:#0c0618;color:#f1e9ff;font-size:14px;user-select:text;touch-action:auto}.webhint{padding:6px 10px;color:#c4b5fd;background:#160d2b;font-size:12px}.webframe{flex:1;width:100%;min-height:0;border:0;background:#fff}.soc{padding:20px;max-width:700px;margin:auto}.soc h3{font-size:21px}.soc .sicon{width:54px;height:54px;border-radius:15px;background:#5865f2;display:grid;place-items:center;color:white;font-size:28px;margin-bottom:12px}.soc .box{background:#0c0618;border:1px solid var(--line);padding:14px;border-radius:12px;margin:12px 0}.soc ul{padding-left:20px;color:var(--mut)}
+</style></head><body>
+<div id="screen">
 <div id="login">
  <div class="lbox">
   <div class="logo"><b><svg class="i" viewBox="0 0 24 24"><path d="m7 8-4 4 4 4M17 8l4 4-4 4M14 5l-4 14"/></svg></b>CyberDex</div>
@@ -159,6 +172,8 @@ const ICONS={
  play:ic('<path d="M8 5v14l11-7z"/>'),
  music:ic('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'),
  edit:ic('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>'),
+ web:ic('<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M4 11h14M11 4a12 12 0 0 1 0 14M11 4a12 12 0 0 0 0 14"/>'),
+ chat:ic('<path d="M4 5h16v12H9l-5 4z"/><path d="M8 10h8M8 13h5"/>'),
  sys:ic('<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6"/>'),
  pic:ic('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/>')
 };
@@ -174,7 +189,9 @@ const APPS=[
  {id:'gal',n:'Galeria',c:'#14b8a6',i:'pic',w:560,h:480},
  {id:'player',n:'Player',c:'#f43f5e',i:'play',w:480,h:500},
  {id:'img',n:'Editor de imagem',c:'#f59e0b',i:'edit',w:600,h:520},
- {id:'sys',n:'Armazenamento e backup',c:'#64748b',i:'sys',w:460,h:560}
+ {id:'sys',n:'Armazenamento e backup',c:'#64748b',i:'sys',w:460,h:560},
+ {id:'browser',n:'Navegador',c:'#0284c7',i:'web',w:800,h:600},
+ {id:'community',n:'CyberChat (Online)',c:'#5865f2',i:'chat',w:600,h:600}
 ];
 const WALLS=[['Roxo nebulosa','radial-gradient(900px 600px at 20% 15%,#6d28d9,transparent 60%),radial-gradient(800px 600px at 85% 90%,#be185d,transparent 55%),#14092b'],
  ['Noite cyber','linear-gradient(160deg,#0f0524,#2e1065 55%,#4c1d95)'],['Aurora','radial-gradient(700px 500px at 70% 20%,#22d3ee55,transparent 60%),radial-gradient(800px 600px at 20% 80%,#a855f7,transparent 60%),#0b0620'],
@@ -207,9 +224,9 @@ $('#lgo').onclick=async()=>{
  }
 };
 ['#lu','#lp','#lp2'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgo').click()}));
-function logout(){wins.forEach(w=>w.el.remove());wins=[];renderTasks();$('#desk').classList.add('hidden');$('#bar').classList.add('hidden');$('#start').classList.add('hidden');$('#pad').classList.add('hidden');$('#cur').classList.add('hidden');$('#login').classList.remove('hidden');$('#lp').value='';$('#lp2').value='';sessionStorage.removeItem('cdx_s');me=null}
+function logout(){wins.forEach(w=>w.el.remove());wins=[];renderTasks();$('#desk').classList.add('hidden');$('#bar').classList.add('hidden');$('#start').classList.add('hidden');$('#pad').classList.add('hidden');$('#cur').classList.add('hidden');$('#login').classList.remove('hidden');$('#lp').value='';$('#lp2').value='';localStorage.removeItem('cdx_s');localStorage.setItem('cdx_logout','1');sessionStorage.removeItem('cdx_s');me=null}
 function enter(u,first){
- me=u;sessionStorage.setItem('cdx_s',u);cfg=LS.get('cdx_cfg_'+u,{wall:0,acc:0,photo:null,notes:''});
+ me=u;localStorage.setItem('cdx_s',u);localStorage.removeItem('cdx_logout');sessionStorage.setItem('cdx_s',u);cfg=LS.get('cdx_cfg_'+u,{wall:0,acc:0,photo:null,notes:''});cfg.landscape=false;
  $('#login').classList.add('hidden');$('#desk').classList.remove('hidden');$('#bar').classList.remove('hidden');
  applyTheme();buildIcons();buildStart();refreshUser();
  if(first)toast('Conta criada. Bem-vindo, '+u+'!');
@@ -235,7 +252,7 @@ $('#sout').onclick=logout;$('#slock').onclick=logout;
 let wins=[],z=10,uid=0;
 function openApp(id,params){const a=allApps().find(x=>x.id===id);if(!a||a.soon)return;
  const ex=wins.find(w=>w.id===id);if(ex){ex.el.classList.remove('hidden');focus(ex);if(params&&ex.load)ex.load(params);return}
- const el=document.createElement('div');el.className='win';const dw=innerWidth,dh=innerHeight-54;
+ const el=document.createElement('div');el.className='win';const dw=$('#desk').clientWidth||innerWidth,dh=$('#desk').clientHeight||innerHeight-54;
  const w=Math.min(a.w,dw-16),h=Math.min(a.h,dh-16);el.style.cssText=`width:${w}px;height:${h}px;left:${Math.max(8,(dw-w)/2+wins.length*24)}px;top:${Math.max(8,(dh-h)/2+wins.length*24)}px`;
  el.innerHTML=`<div class="tb"><span class="ib" style="width:22px;height:22px;font-size:13px;border-radius:7px;background:${a.c}">${ICONS[a.i]}</span><span class="t">${a.n}</span><button class="wb" data-a="min">${ic('<path d="M5 12h14"/>')}</button><button class="wb" data-a="max">${ic('<rect x="5" y="5" width="14" height="14" rx="2"/>')}</button><button class="wb x" data-a="x">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div><div class="body"></div><div class="rs"></div>`;
  $('#desk').append(el);const W={id,el,app:a,uid:++uid};wins.push(W);
@@ -248,7 +265,7 @@ function focus(W){z++;W.el.style.zIndex=z;wins.forEach(w=>w.el.classList.toggle(
 function close(W){W.el.remove();wins=wins.filter(w=>w!==W);renderTasks()}
 function renderTasks(){const t=$('#tasks');t.innerHTML='';wins.forEach(w=>{const b=document.createElement('button');b.className='task'+(w.act&&!w.el.classList.contains('hidden')?' act':'');b.innerHTML=`<span style="color:${w.app.c}">${ICONS[w.app.i]}</span>${w.app.n}`;b.onclick=()=>{if(w.el.classList.contains('hidden')){w.el.classList.remove('hidden');focus(w)}else if(w.act)(w.el.classList.add('hidden'),renderTasks());else focus(w)};t.append(b)})}
 function drag(h,el){let sx,sy,ox,oy,on=false;h.addEventListener('pointerdown',e=>{if(e.target.closest('.wb')||el.classList.contains('max'))return;on=true;sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;try{h.setPointerCapture(e.pointerId)}catch{}});
- h.addEventListener('pointermove',e=>{if(!on)return;el.style.left=Math.max(-el.offsetWidth+60,Math.min(innerWidth-60,ox+e.clientX-sx))+'px';el.style.top=Math.max(0,Math.min(innerHeight-110,oy+e.clientY-sy))+'px'});
+ h.addEventListener('pointermove',e=>{if(!on)return;const dw=$('#desk').clientWidth||innerWidth,dh=$('#desk').clientHeight||innerHeight-54;el.style.left=Math.max(-el.offsetWidth+60,Math.min(dw-60,ox+e.clientX-sx))+'px';el.style.top=Math.max(0,Math.min(dh-70,oy+e.clientY-sy))+'px'});
  const up=()=>on=false;h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)}
 function resize(h,el){let sx,sy,ow,oh,on=false;h.addEventListener('pointerdown',e=>{on=true;sx=e.clientX;sy=e.clientY;ow=el.offsetWidth;oh=el.offsetHeight;try{h.setPointerCapture(e.pointerId)}catch{}});
  h.addEventListener('pointermove',e=>{if(!on)return;el.style.width=Math.max(260,ow+e.clientX-sx)+'px';el.style.height=Math.max(170,oh+e.clientY-sy)+'px'});
@@ -382,6 +399,11 @@ function renderStoreApp(b,W){const st=STORE.find(s=>s.id===W.id);b.style.overflo
 addEventListener('message',e=>{const d=e.data;if(!d||d.cdx!==1||!me||!cfg)return;if(!wins.some(w=>{const f=w.el.querySelector('iframe');return f&&f.contentWindow===e.source}))return;const st=STORE.find(s=>s.id===d.game);if(!st)return;const sc=Number(d.score);if(!isFinite(sc))return;cfg.scores=cfg.scores||{};const r=cfg.scores[st.id]||(cfg.scores[st.id]={plays:0,best:null});r.plays++;const low=!!st.low;if(r.best===null||(low?sc<r.best:sc>r.best)){r.best=sc;toast('Novo recorde: '+sc+' '+(st.unit||''))}else toast('Pontuação: '+sc+' '+(st.unit||''));saveCfg();document.dispatchEvent(new Event('cdx-scores'))});
 
 /* ---------- apps ---------- */
+/* ---------- display orientation ---------- */
+async function setLandscape(on){
+ if(on){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();if(!screen.orientation||!screen.orientation.lock)throw Error('indisponível');await screen.orientation.lock('landscape');cfg.landscape=true;saveCfg();toast('Modo paisagem ativado.')}catch(_e){cfg.landscape=false;saveCfg();toast('Não consegui bloquear a tela: ative a rotação automática e vire o celular.')}}
+ else{try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(_e){}try{if(document.fullscreenElement)await document.exitFullscreen()}catch(_e){}cfg.landscape=false;saveCfg();toast('Rotação liberada.')}
+}
 /* ---------- v5: helpers de mídia, backup e instalação ---------- */
 const EXT=n=>((n.name||'').split('.').pop()||'').toLowerCase();
 const isAud=n=>(n.mime||'').startsWith('audio/')||/^(mp3|m4a|wav|ogg|oga|flac|aac|opus)$/.test(EXT(n));
@@ -395,7 +417,7 @@ async function importFiles(list,dirName){const N=await dbAll();const d=await ens
 
 /* backup: cabeçalho JSON + blobs dos arquivos, num único arquivo */
 const MAGIC='CDXBKP1\n';
-const CFG_KEYS=['wall','acc','photo','notes','name','bio','avatar','installed','scores'];
+const CFG_KEYS=['wall','acc','photo','notes','name','bio','avatar','installed','scores','landscape'];
 const DURL=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
 function cfgForBackup(){const o={};CFG_KEYS.forEach(k=>{if(cfg[k]!==undefined)o[k]=cfg[k]});return o}
 function cleanCfg(c){const o={};if(!c||typeof c!=='object')return o;
@@ -406,6 +428,7 @@ function cleanCfg(c){const o={};if(!c||typeof c!=='object')return o;
  if(typeof c.notes==='string')o.notes=c.notes.slice(0,200000);
  if(typeof c.name==='string')o.name=c.name.slice(0,30);
  if(typeof c.bio==='string')o.bio=c.bio.slice(0,160);
+ o.landscape=!!c.landscape;
  const ids=STORE.map(s=>s.id);o.installed=Array.isArray(c.installed)?c.installed.filter((x,i,a)=>ids.includes(x)&&a.indexOf(x)===i):[];
  o.scores={};if(c.scores&&typeof c.scores==='object')ids.forEach(id=>{const r=c.scores[id];if(r&&typeof r==='object'&&Number.isFinite(r.plays)){o.scores[id]={plays:Math.max(0,Math.floor(r.plays)),best:Number.isFinite(r.best)?r.best:null}}});
  return o}
@@ -549,7 +572,7 @@ const RENDER={
    <div class="row"><button class="mb p" id="bk">Exportar backup</button><button class="mb" id="rs">Restaurar backup</button><input type="file" id="rf" class="hidden"></div>
    <p style="color:var(--mut);font-size:12px">O backup é um arquivo único com seus arquivos, perfil e configurações (sem a senha). Guarde fora do navegador, por exemplo no Google Drive.</p>
    <h3 style="margin:18px 0 6px">Instalar como app</h3><div id="inst"></div>
-   <h3 style="margin:18px 0 6px">Versão</h3><p style="color:var(--mut);margin:0">CyberDex 5.0</p></div>`;
+   <h3 style="margin:18px 0 6px">Versão</h3><p style="color:var(--mut);margin:0">CyberDex 6.0</p></div>`;
    const inst=b.querySelector('#inst');
    if(isStandalone())inst.innerHTML='<p style="margin:0">Você já está usando o CyberDex como app. ✓</p>';
    else{inst.innerHTML='<p style="color:var(--mut);margin:0 0 8px">Abre em tela cheia, com ícone na tela inicial, e carrega mais rápido.</p><button class="mb p" id="ib">Instalar o CyberDex</button>';
@@ -655,17 +678,34 @@ const RENDER={
   b.querySelector('#cp').onclick=async()=>{const U=users(),r=U[me],o=b.querySelector('#o').value,nw=b.querySelector('#n').value;if(r.h!==await hash(o,r.s))return toast('Senha atual incorreta');if(nw.length<6)return toast('A nova senha precisa de 6+ caracteres');r.s=salt();r.h=await hash(nw,r.s);LS.set('cdx_users',U);toast('Senha alterada');draw()};
   b.querySelector('#del').onclick=async()=>{if(!await confirmBox('Apagar conta?','Seus arquivos, perfil e configurações serão apagados deste aparelho. Não tem volta.','Apagar tudo'))return;const all=await dbAll();for(const n of all)await dbDel(n.id);const U=users();delete U[me];LS.set('cdx_users',U);localStorage.removeItem('cdx_cfg_'+me);logout();toast('Conta apagada')}};
   draw()},
- about(b){b.innerHTML=`<div class="pad"><div class="logo"><b>${ICONS.term}</b>CyberDex</div><p class="sub">Versão 5.0 · seu desktop dentro do celular</p>
+ browser(b,W){
+  b.innerHTML=`<div class="webapp"><div class="webbar"><button data-k="back" title="Voltar">‹</button><button data-k="fwd" title="Avançar">›</button><button data-k="reload" title="Atualizar">↻</button><input class="addr" type="url" placeholder="Digite um endereço ou pesquise"><button data-k="go">Ir</button><button data-k="outside" title="Abrir no navegador do celular">↗</button></div><div class="webhint">Alguns sites bloqueiam janelas internas. Use ↗ para abrir a página no navegador do celular.</div><iframe class="webframe" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads" referrerpolicy="no-referrer"></iframe></div>`;
+  const inp=b.querySelector('.addr'),fr=b.querySelector('.webframe'),hist=[];let ix=-1;
+  const norm=v=>{v=v.trim();if(!v)return 'https://www.google.com/';if(/^https?:\/\//i.test(v))return v;if(/^([a-z0-9-]+\.)+[a-z]{2,}([/:?#].*)?$/i.test(v))return 'https://'+v;return 'https://www.google.com/search?q='+encodeURIComponent(v)};
+  function go(v,push=true){const u=norm(v);try{const x=new URL(u);if(!['https:','http:'].includes(x.protocol))throw Error();}catch(_e){toast('Endereço inválido.');return}inp.value=u;fr.src=u;if(push){hist.splice(ix+1);hist.push(u);ix=hist.length-1}}
+  b.querySelector('[data-k=go]').onclick=()=>go(inp.value);inp.onkeydown=e=>{if(e.key==='Enter')go(inp.value)};
+  b.querySelector('[data-k=outside]').onclick=()=>{const u=norm(inp.value||hist[ix]||'https://www.google.com/');window.open(u,'_blank','noopener,noreferrer')};
+  b.querySelector('[data-k=reload]').onclick=()=>{try{fr.contentWindow.location.reload()}catch(_e){go(hist[ix]||inp.value,false)}};
+  b.querySelector('[data-k=back]').onclick=()=>{if(ix>0){ix--;go(hist[ix],false)}else toast('Sem página anterior nesta janela.')};
+  b.querySelector('[data-k=fwd]').onclick=()=>{if(ix<hist.length-1){ix++;go(hist[ix],false)}else toast('Sem página seguinte nesta janela.')};
+  fr.addEventListener('load',()=>{try{const u=fr.contentWindow.location.href;if(u&&u!=='about:blank')inp.value=u}catch(_e){}});
+  go('https://www.google.com/',true)
+ },
+ community(b){
+  b.innerHTML=`<div class="soc"><div class="sicon">${ICONS.chat}</div><h3>CyberChat — sua comunidade online</h3><div class="box"><b>Esta tela é uma prévia, ainda não é um chat conectado.</b><p style="color:var(--mut);margin-bottom:0">Para servidores, salas e mensagens privadas funcionarem entre celulares diferentes, precisamos ligar o CyberDex a um serviço de nuvem com login, banco de dados em tempo real e regras de privacidade. O site atual no GitHub Pages não tem servidor próprio.</p></div><p>O plano é montar:</p><ul><li>servidores com nome, ícone e convite;</li><li>salas de texto e conversas privadas;</li><li>lista de membros e presença online;</li><li>denunciar, bloquear e controles de privacidade.</li></ul><div class="box"><b>Próximo passo</b><p style="color:var(--mut);margin-bottom:0">Recomendo Supabase para autenticação e mensagens em tempo real. Antes de publicar o chat, precisamos configurar um projeto de nuvem, as regras que impedem pessoas de ler conversas alheias e os termos básicos de moderação.</p><p><a href="https://supabase.com/docs/guides/realtime" target="_blank" rel="noopener">Como funciona o Realtime</a> · <a href="https://supabase.com/docs/guides/database/postgres/row-level-security" target="_blank" rel="noopener">Segurança e acesso por usuário</a></p></div><p style="color:var(--mut)">A conta local do CyberDex não é uma conta online. Quando conectarmos o serviço, cada pessoa terá de criar uma conta de chat separada.</p></div>`
+ },
+ about(b){b.innerHTML=`<div class="pad"><div class="logo"><b>${ICONS.term}</b>CyberDex</div><p class="sub">Versão 6.0 · seu desktop dentro do celular</p>
  <p>Olá, <b>${me}</b>! Você está num desktop que roda no navegador. Abra o <b>menu</b> embaixo à esquerda, arraste as janelas pela barra de título e use o <b>touchpad</b> (botão da setinha na barra) para mover o cursor como num computador.</p>
- <p style="color:var(--mut)">Novidades da 5.0: Galeria, Player de música e vídeo, Editor de imagem, backup e restauração (app Armazenamento e backup) e instalação como app. Faça um backup de vez em quando!</p></div>`},
+ <p style="color:var(--mut)">Novidades da 6.0: a conta fica conectada neste aparelho, modo paisagem e navegador interno. CyberChat está em planejamento: precisa de serviço de nuvem antes de ficar online.</p></div>`},
  note(b){b.innerHTML='<textarea class="note" placeholder="Escreva aqui. Salva sozinho."></textarea>';const t=b.firstChild;t.value=cfg.notes||'';t.oninput=()=>{cfg.notes=t.value;saveCfg()}},
  set(b){
   const draw=()=>{b.innerHTML=`<div class="pad set"><h3>Papel de parede</h3><div class="wgrid">${WALLS.map((w,i)=>`<div class="wp ${!cfg.photo&&cfg.wall===i?'sel':''}" data-w="${i}" style="background:${w[1]}" title="${w[0]}"></div>`).join('')}</div>
   <button class="s" id="up">Usar uma foto minha</button> ${cfg.photo?'<button class="s" id="rm" style="background:#2a1a4d;color:#fff">Remover foto</button>':''}<input type="file" id="f" accept="image/*" class="hidden">
-  <h3>Cor de destaque</h3><div class="row">${ACCS.map((c,i)=>`<div class="chip ${cfg.acc===i?'sel':''}" data-a="${i}" style="background:${c}"></div>`).join('')}</div>
+  <h3>Tela</h3><p style="color:var(--mut);font-size:13px">${cfg.landscape?'Modo paisagem solicitado.':'Rotação livre.'} Em alguns aparelhos, o bloqueio de rotação só funciona quando o CyberDex está instalado e em tela cheia.</p><button class="s" id="orient">${cfg.landscape?'Desativar modo paisagem':'Ativar modo paisagem'}</button><h3>Cor de destaque</h3><div class="row">${ACCS.map((c,i)=>`<div class="chip ${cfg.acc===i?'sel':''}" data-a="${i}" style="background:${c}"></div>`).join('')}</div>
   <h3>Conta</h3><p style="color:var(--mut)">Usuário: <b style="color:#fff">${me}</b></p></div>`;
   b.querySelectorAll('.wp').forEach(e=>e.onclick=()=>{cfg.wall=+e.dataset.w;cfg.photo=null;saveCfg();applyTheme();draw()});
   b.querySelectorAll('.chip').forEach(e=>e.onclick=()=>{cfg.acc=+e.dataset.a;saveCfg();applyTheme();draw()});
+  b.querySelector('#orient').onclick=async()=>{await setLandscape(!cfg.landscape);draw()};
   b.querySelector('#up').onclick=()=>b.querySelector('#f').click();
   const rm=b.querySelector('#rm');if(rm)rm.onclick=()=>{cfg.photo=null;saveCfg();applyTheme();draw()};
   b.querySelector('#f').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const k=Math.min(1,1280/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{cfg.photo=c.toDataURL('image/jpeg',.8);saveCfg();applyTheme();draw()}catch{toast('Foto grande demais para guardar.')}};im.src=URL.createObjectURL(f)}};
@@ -690,11 +730,11 @@ const RENDER={
    case 'pwd':return FSX.path(N,cwd)||'/';
    case 'whoami':return me;
    case 'date':return new Date().toString();
-   case 'uname':return 'CyberDex 5.0 (navegador) web-x64';
+   case 'uname':return 'CyberDex 6.0 (navegador) web-x64';
    case 'echo':return a.join(' ');
    case 'history':return hist.map((h,i)=>(i+1)+'  '+h).join('\n');
    case 'clear':out.textContent='';return null;
-   case 'neofetch':{const used=N.reduce((s,n)=>s+(n.size||0),0);return `   ,--.     ${me}@cyberdex\n  / ,. \\    OS: CyberDex 5.0\n  \\ '' /    Host: seu navegador\n   '--'     Tema: Roxo Cyber\n            Arquivos: ${N.filter(n=>!n.trashed&&n.type==='file').length} (${fmt(used)})\n            Janelas: ${wins.length}`}
+   case 'neofetch':{const used=N.reduce((s,n)=>s+(n.size||0),0);return `   ,--.     ${me}@cyberdex\n  / ,. \\    OS: CyberDex 6.0\n  \\ '' /    Host: seu navegador\n   '--'     Tema: Roxo Cyber\n            Arquivos: ${N.filter(n=>!n.trashed&&n.type==='file').length} (${fmt(used)})\n            Janelas: ${wins.length}`}
    case 'df':{const used=N.reduce((s,n)=>s+(n.size||0),0);let q=0;try{q=(await navigator.storage.estimate()).quota||0}catch(_e){}return `Usado: ${fmt(used)}`+(q?` de ~${fmt(q)} (limite do navegador)`:'')}
    case 'ls':{const targets=r.length?r:['.'];let o=[];for(const p of targets){const n=need(FSX.resolve(N,cwd,p),p);if(targets.length>1&&n.type==='dir')o.push(p+':');if(n.type==='file'){o.push(n.name);continue}const ks=sub(n);o.push(f.includes('l')?ks.map(k=>`${k.type==='dir'?'d':'-'}  ${String(k.type==='dir'?sub(k).length+' itens':fmt(k.size)).padStart(10)}  ${new Date(k.created).toLocaleDateString('pt-BR')}  ${k.name}${k.type==='dir'?'/':''}`).join('\n')||'(vazia)':ks.map(k=>k.name+(k.type==='dir'?'/':'')).join('   ')||'(vazia)')}return o.join('\n')}
    case 'cd':{const n=need(FSX.resolve(N,cwd,r[0]||'~'),r[0]);if(n.type!=='dir')throw new Error(r[0]+': não é uma pasta');cwd=n.id;return null}
@@ -730,7 +770,7 @@ const RENDER={
    if(e.key==='ArrowDown'&&hist.length){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||'';e.preventDefault();return}
    if(e.key!=='Enter'||busy)return;const raw=inp.value.trim();inp.value='';if(!raw)return;hist.push(raw);hi=hist.length;pr(`${ps.textContent} ${raw}`);busy=true;await run(raw);busy=false});
   b.onclick=()=>inp.focus();
-  initFs().then(dbAll).then(x=>{N=x;prompt();pr('CyberDex Terminal 5.0 — digite help');setTimeout(()=>inp.focus(),50)})}
+  initFs().then(dbAll).then(x=>{N=x;prompt();pr('CyberDex Terminal 6.0 — digite help');setTimeout(()=>inp.focus(),50)})}
 };
 
 /* ---------- clock ---------- */
@@ -756,5 +796,6 @@ $('#pd').onclick=()=>{dragMode=!dragMode;$('#pd').classList.toggle('on',dragMode
 
 /* ---------- start ---------- */
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
-const s=sessionStorage.getItem('cdx_s');if(s&&users()[s])enter(s,false);
-</script></body></html>
+const s=localStorage.getItem('cdx_s')||sessionStorage.getItem('cdx_s');if(s&&users()[s])enter(s,false);
+</script>
+</div></body></html>
