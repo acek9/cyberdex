@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#120a22"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#120a22"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
 <title>CyberDex</title>
 <style>
 :root{--acc:#a78bfa;--bg:#120a22;--glass:rgba(24,14,46,.78);--line:rgba(167,139,250,.28);--txt:#f1e9ff;--mut:#b7a6dc}
@@ -93,7 +93,12 @@ button{font:inherit;cursor:pointer}
 .edw{flex:1;display:flex;min-height:0;background:#0c0618}.gut{padding:10px 8px;text-align:right;color:#6b5a99;font:14px/1.5 ui-monospace,Consolas,monospace;overflow:hidden;white-space:pre;background:#0f0820;user-select:none;min-width:34px}
 .edt{flex:1;min-width:0;border:0;outline:0;resize:none;background:transparent;color:#e9ddff;font:14px/1.5 ui-monospace,Consolas,monospace;padding:10px;white-space:pre;overflow:auto;user-select:text;touch-action:auto;tab-size:4}
 .outp{max-height:42%;overflow:auto;background:#08040f;color:#c4f1d0;font:13px/1.5 ui-monospace,Consolas,monospace;padding:8px;white-space:pre-wrap;border-top:1px solid var(--line);user-select:text;touch-action:auto}.outp:empty{display:none}.outp iframe{width:100%;height:230px;border:0;background:#fff;border-radius:8px}
-.badge2{font-size:11px;font-weight:600;background:#2a1a4d;color:var(--acc);padding:2px 7px;border-radius:99px;margin-left:4px}</style></head><body>
+.badge2{font-size:11px;font-weight:600;background:#2a1a4d;color:var(--acc);padding:2px 7px;border-radius:99px;margin-left:4px}.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;padding:6px}.gth{aspect-ratio:1;border:0;border-radius:10px;background:#2a1a4d center/cover no-repeat;padding:0;cursor:pointer}.gth:hover{outline:2px solid var(--acc)}
+.gimg{max-width:100%;max-height:56vh;display:block;margin:auto;border-radius:10px;background:#0c0618}
+.pl{display:flex;flex-direction:column;height:100%}.plstage{padding:10px;text-align:center;background:#0c0618;min-height:90px}.pm{width:100%;max-height:300px;border-radius:10px;margin-top:8px;background:#000}.pt{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.muted2{color:var(--mut);padding:18px 0}.plist{flex:1;overflow:auto;padding:4px 6px}
+.ie{display:flex;flex-direction:column;height:100%}.iew{flex:1;min-height:110px;display:grid;place-items:center;background:repeating-conic-gradient(#1b0f36 0 25%,#150b2b 0 50%) 0 0/20px 20px;overflow:hidden;position:relative}.iev{touch-action:none;display:none}.iph{color:var(--mut);position:absolute}.iet{max-height:46%;overflow:auto;padding:8px 10px;border-top:1px solid var(--line)}
+.sl{display:grid;grid-template-columns:104px 1fr 38px;gap:8px;align-items:center;font-size:13px;margin:4px 0}.sl input{width:100%;touch-action:auto}.sv{text-align:right;color:var(--mut)}
+</style></head><body>
 
 <div id="login">
  <div class="lbox">
@@ -151,6 +156,10 @@ const ICONS={
  up:ic('<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'),
  back:ic('<path d="M15 5l-7 7 7 7"/>'),
  plus:ic('<path d="M12 5v14M5 12h14"/>'),
+ play:ic('<path d="M8 5v14l11-7z"/>'),
+ music:ic('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'),
+ edit:ic('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>'),
+ sys:ic('<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6"/>'),
  pic:ic('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/>')
 };
 const APPS=[
@@ -162,8 +171,10 @@ const APPS=[
  {id:'code',n:'Editor de código',c:'#06b6d4',i:'code',w:600,h:470},
  {id:'prof',n:'Perfil',c:'#ec4899',i:'user',w:440,h:520},
  {id:'store',n:'Loja de apps',c:'#ec4899',i:'store',w:520,h:540},
- {id:'game',n:'Jogos (v4.0)',c:'#ef4444',i:'game',soon:1},
- {id:'pic',n:'Galeria (v5.0)',c:'#14b8a6',i:'pic',soon:1}
+ {id:'gal',n:'Galeria',c:'#14b8a6',i:'pic',w:560,h:480},
+ {id:'player',n:'Player',c:'#f43f5e',i:'play',w:480,h:500},
+ {id:'img',n:'Editor de imagem',c:'#f59e0b',i:'edit',w:600,h:520},
+ {id:'sys',n:'Armazenamento e backup',c:'#64748b',i:'sys',w:460,h:560}
 ];
 const WALLS=[['Roxo nebulosa','radial-gradient(900px 600px at 20% 15%,#6d28d9,transparent 60%),radial-gradient(800px 600px at 85% 90%,#be185d,transparent 55%),#14092b'],
  ['Noite cyber','linear-gradient(160deg,#0f0524,#2e1065 55%,#4c1d95)'],['Aurora','radial-gradient(700px 500px at 70% 20%,#22d3ee55,transparent 60%),radial-gradient(800px 600px at 20% 80%,#a855f7,transparent 60%),#0b0620'],
@@ -371,7 +382,183 @@ function renderStoreApp(b,W){const st=STORE.find(s=>s.id===W.id);b.style.overflo
 addEventListener('message',e=>{const d=e.data;if(!d||d.cdx!==1||!me||!cfg)return;if(!wins.some(w=>{const f=w.el.querySelector('iframe');return f&&f.contentWindow===e.source}))return;const st=STORE.find(s=>s.id===d.game);if(!st)return;const sc=Number(d.score);if(!isFinite(sc))return;cfg.scores=cfg.scores||{};const r=cfg.scores[st.id]||(cfg.scores[st.id]={plays:0,best:null});r.plays++;const low=!!st.low;if(r.best===null||(low?sc<r.best:sc>r.best)){r.best=sc;toast('Novo recorde: '+sc+' '+(st.unit||''))}else toast('Pontuação: '+sc+' '+(st.unit||''));saveCfg();document.dispatchEvent(new Event('cdx-scores'))});
 
 /* ---------- apps ---------- */
+/* ---------- v5: helpers de mídia, backup e instalação ---------- */
+const EXT=n=>((n.name||'').split('.').pop()||'').toLowerCase();
+const isAud=n=>(n.mime||'').startsWith('audio/')||/^(mp3|m4a|wav|ogg|oga|flac|aac|opus)$/.test(EXT(n));
+const isVid=n=>(n.mime||'').startsWith('video/')||/^(mp4|webm|mov|m4v|ogv)$/.test(EXT(n));
+const MIMEX={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',bmp:'image/bmp',avif:'image/avif',mp3:'audio/mpeg',m4a:'audio/mp4',wav:'audio/wav',ogg:'audio/ogg',oga:'audio/ogg',flac:'audio/flac',aac:'audio/aac',opus:'audio/ogg',mp4:'video/mp4',webm:'video/webm',mov:'video/quicktime',m4v:'video/mp4',ogv:'video/ogg'};
+const typed=n=>{const t=n.mime||MIMEX[EXT(n)]||'';return (!t||n.blob.type===t)?n.blob:new Blob([n.blob],{type:t})};
+function dlNode(n){const u=URL.createObjectURL(n.blob),a=document.createElement('a');a.href=u;a.download=n.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+function uniqName(N,parent,name){const names=new Set(N.filter(n=>n.parent===parent&&!n.trashed).map(n=>n.name));if(!names.has(name))return name;const d=name.lastIndexOf('.'),base=d>0?name.slice(0,d):name,ext=d>0?name.slice(d):'';let i=2;while(names.has(`${base} (${i})${ext}`))i++;return `${base} (${i})${ext}`}
+async function ensureDir(N,name){const d=FSX.kid(N,'root',name);if(d&&d.type==='dir')return d;const nd=FSX.mk('root',d?name+' 2':name,'dir');await dbPut(nd);N.push(nd);return nd}
+async function importFiles(list,dirName){const N=await dbAll();const d=await ensureDir(N,dirName);let ok=0,big=0;for(const f of list){if(f.size>60*1048576){big++;continue}const name=uniqName(N,d.id,(f.name||'arquivo').replace(/[\/]/g,'-'));try{const n=FSX.mk(d.id,name,'file',f);n.mime=f.type||MIMEX[(name.split('.').pop()||'').toLowerCase()]||'';n.size=f.size;await dbPut(n);N.push(n);ok++}catch(_e){toast('Sem espaço para '+name);break}}if(big)toast(big+' arquivo(s) acima de 60 MB ignorado(s).');return ok}
+
+/* backup: cabeçalho JSON + blobs dos arquivos, num único arquivo */
+const MAGIC='CDXBKP1\n';
+const CFG_KEYS=['wall','acc','photo','notes','name','bio','avatar','installed','scores'];
+const DURL=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+function cfgForBackup(){const o={};CFG_KEYS.forEach(k=>{if(cfg[k]!==undefined)o[k]=cfg[k]});return o}
+function cleanCfg(c){const o={};if(!c||typeof c!=='object')return o;
+ if(Number.isInteger(c.wall)&&c.wall>=0&&c.wall<WALLS.length)o.wall=c.wall;
+ if(Number.isInteger(c.acc)&&c.acc>=0&&c.acc<ACCS.length)o.acc=c.acc;
+ o.photo=(typeof c.photo==='string'&&c.photo.length<4e6&&DURL.test(c.photo))?c.photo:null;
+ o.avatar=(typeof c.avatar==='string'&&c.avatar.length<4e6&&DURL.test(c.avatar))?c.avatar:null;
+ if(typeof c.notes==='string')o.notes=c.notes.slice(0,200000);
+ if(typeof c.name==='string')o.name=c.name.slice(0,30);
+ if(typeof c.bio==='string')o.bio=c.bio.slice(0,160);
+ const ids=STORE.map(s=>s.id);o.installed=Array.isArray(c.installed)?c.installed.filter((x,i,a)=>ids.includes(x)&&a.indexOf(x)===i):[];
+ o.scores={};if(c.scores&&typeof c.scores==='object')ids.forEach(id=>{const r=c.scores[id];if(r&&typeof r==='object'&&Number.isFinite(r.plays)){o.scores[id]={plays:Math.max(0,Math.floor(r.plays)),best:Number.isFinite(r.best)?r.best:null}}});
+ return o}
+async function buildBackup(){
+ const N=await dbAll();const files=N.filter(n=>n.type==='file'&&n.blob);
+ const meta={app:'cyberdex',v:5,user:me,date:Date.now(),cfg:cfgForBackup(),nodes:N.map(n=>({id:n.id,parent:n.parent,name:n.name,type:n.type,mime:n.mime||'',created:n.created||0,trashed:n.trashed?1:0,origParent:n.origParent||null,len:(n.type==='file'&&n.blob)?n.blob.size:0}))};
+ const head=new TextEncoder().encode(JSON.stringify(meta)),lenb=new Uint8Array(4);new DataView(lenb.buffer).setUint32(0,head.length);
+ const blob=new Blob([MAGIC,lenb,head,...files.map(n=>n.blob)],{type:'application/octet-stream'});
+ return {blob,files:files.length,dirs:N.length-files.length}}
+async function parseBackup(file){
+ const bad=m=>{throw new Error(m)};
+ if(file.size<20)bad('Arquivo vazio ou inválido.');
+ const td=new TextDecoder();
+ if(td.decode(await file.slice(0,8).arrayBuffer())!==MAGIC)bad('Este arquivo não é um backup do CyberDex.');
+ const hl=new DataView(await file.slice(8,12).arrayBuffer()).getUint32(0);
+ if(hl<2||hl>64*1048576||12+hl>file.size)bad('Backup corrompido (cabeçalho).');
+ let meta;try{meta=JSON.parse(td.decode(await file.slice(12,12+hl).arrayBuffer()))}catch(_e){bad('Backup corrompido (cabeçalho ilegível).')}
+ if(!meta||meta.app!=='cyberdex'||!Array.isArray(meta.nodes)||meta.nodes.length>200000)bad('Backup inválido.');
+ const idRe=/^[A-Za-z0-9_-]{1,64}$/,byId=new Map();
+ for(const n of meta.nodes){
+  if(!n||typeof n.id!=='string'||!idRe.test(n.id)||n.id==='root'||byId.has(n.id))bad('Backup corrompido (identificadores).');
+  if(typeof n.name!=='string'||!n.name||n.name.length>255||/[\/]/.test(n.name)||n.name==='.'||n.name==='..')bad('Backup corrompido (nomes).');
+  if(n.type!=='dir'&&n.type!=='file')bad('Backup corrompido (tipos).');
+  if(typeof n.parent!=='string')bad('Backup corrompido (pastas).');
+  if(!Number.isInteger(n.len)||n.len<0||(n.type==='dir'&&n.len!==0))bad('Backup corrompido (tamanhos).');
+  byId.set(n.id,n)}
+ for(const n of meta.nodes){if(n.parent!=='root'){const p=byId.get(n.parent);if(!p||p.type!=='dir')bad('Backup corrompido (pastas).')}
+  let x=n,steps=0;while(x.parent!=='root'){x=byId.get(x.parent);if(x===n||++steps>2000)bad('Backup corrompido (pastas em ciclo).')}}
+ let off=12+hl;const nodes=[];
+ for(const n of meta.nodes){const mime=typeof n.mime==='string'?n.mime.slice(0,100):'';const rec={id:n.id,parent:n.parent,name:n.name,type:n.type,mime,created:Number(n.created)||Date.now(),trashed:n.trashed?1:0,origParent:typeof n.origParent==='string'?n.origParent:null,size:n.len};if(n.type==='file'){rec.blob=file.slice(off,off+n.len,mime||undefined);off+=n.len}nodes.push(rec)}
+ if(off!==file.size)bad('Backup incompleto ou corrompido (o tamanho não confere).');
+ return {meta,nodes}}
+async function restoreBackup(file){
+ let P;try{P=await parseBackup(file)}catch(e){modal(`<h3>Não consegui restaurar</h3><p style="color:#fda4af">${esc(e.message)}</p><div class="mbtns"><button class="mb p" data-k="c">OK</button></div>`).querySelector('[data-k=c]').onclick=ev=>ev.target.closest('.modal').remove();return false}
+ const fc=P.nodes.filter(n=>n.type==='file').length,bytes=P.nodes.reduce((s,n)=>s+n.size,0),when=P.meta.date?new Date(P.meta.date).toLocaleString('pt-BR'):'data desconhecida';
+ if(!await confirmBox('Restaurar este backup?',`Backup de @${P.meta.user||'?'} (${when}): ${fc} arquivo(s), ${fmt(bytes)}. Isso SUBSTITUI os arquivos, o perfil e as configurações da conta @${me} pelos do backup.`,'Restaurar'))return false;
+ const old=await dbAll(),map=new Map(P.nodes.map(n=>[n.id,nid()])),added=[];
+ try{for(const n of P.nodes){const nn={...n,id:map.get(n.id),parent:n.parent==='root'?'root':map.get(n.parent),origParent:n.origParent?(n.origParent==='root'?'root':(map.get(n.origParent)||null)):null,user:me};await dbPut(nn);added.push(nn.id)}}
+ catch(e){for(const id of added)await dbDel(id);toast('Falhou (sem espaço?). Nada foi alterado.');return false}
+ for(const n of old)await dbDel(n.id);
+ const c=cleanCfg(P.meta.cfg);cfg=Object.assign({},c,{welcomed:1,fsInit:1,lastBackup:cfg.lastBackup});saveCfg();
+ toast('Backup restaurado! Recarregando...');setTimeout(()=>location.reload(),1200);return true}
+
+/* instalar como app */
+let deferredInstall=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.dispatchEvent(new Event('cdx-install'))});
+addEventListener('appinstalled',()=>{deferredInstall=null;toast('CyberDex instalado!');document.dispatchEvent(new Event('cdx-install'))});
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+
 const RENDER={
+ gal(b,W){
+  let items=[],urls=[],shown=60,io=null;
+  const free=()=>{urls.forEach(u=>URL.revokeObjectURL(u));urls=[];if(io)io.disconnect()};
+  const load=async()=>{const N=await dbAll();items=N.filter(n=>n.type==='file'&&!n.trashed&&n.blob&&isImg(n)).sort((a,c)=>c.created-a.created);draw()};
+  W.load=()=>load();
+  function draw(){free();const tot=items.reduce((s,n)=>s+(n.size||0),0),vis=items.slice(0,shown);
+   b.innerHTML=`<div class="fm"><div class="fbar"><button class="mb p" data-a="imp">${ICONS.up} Importar fotos</button><input type="file" accept="image/*" multiple class="hidden"><span class="en">${items.length} foto(s) · ${fmt(tot)}</span></div><div class="flist">${items.length?`<div class="ggrid">${vis.map((n,i)=>`<button class="gth" data-i="${i}" title="${esc(n.name)}"></button>`).join('')}</div>${items.length>shown?'<div style="text-align:center;padding:8px"><button class="mb" data-a="more">Mostrar mais</button></div>':''}`:'<div class="empty">Nenhuma foto ainda.<br>Toque em Importar fotos, ou guarde imagens no app Arquivos.</div>'}</div></div>`;
+   const fi=b.querySelector('input[type=file]');
+   b.querySelector('[data-a=imp]').onclick=()=>fi.click();
+   fi.onchange=async()=>{const n=await importFiles([...fi.files],'Imagens');if(n)toast(n+' foto(s) importada(s)');load()};
+   const more=b.querySelector('[data-a=more]');if(more)more.onclick=()=>{shown+=60;draw()};
+   io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const bt=e.target;io.unobserve(bt);const n=items[+bt.dataset.i];if(!n)return;const u=URL.createObjectURL(typed(n));urls.push(u);bt.style.backgroundImage=`url("${u}")`}),{root:b.querySelector('.flist'),rootMargin:'120px'});
+   b.querySelectorAll('.gth').forEach(bt=>{io.observe(bt);bt.onclick=()=>view(+bt.dataset.i)})}
+  function view(i){let idx=i,u=null;const m=modal('<div class="gv"></div>');m.querySelector('.mbox').style.width='min(720px,100%)';const box=m.querySelector('.gv');
+   const close=()=>{if(u)URL.revokeObjectURL(u);document.removeEventListener('keydown',kd);m.remove()};
+   const kd=e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);if(e.key==='Escape')close()};
+   const go=d=>{if(!items.length)return;idx=(idx+d+items.length)%items.length;show()};
+   function show(){const n=items[idx];if(u)URL.revokeObjectURL(u);u=URL.createObjectURL(typed(n));
+    box.innerHTML=`<h3 style="margin:0 0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n.name)}</h3><img src="${u}" class="gimg" alt=""><div style="color:var(--mut);font-size:12px;margin:6px 0">${idx+1} de ${items.length} · ${fmt(n.size||0)}</div><div class="mbtns" style="justify-content:space-between"><span><button class="mb" data-k="p">‹</button> <button class="mb" data-k="n">›</button></span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="mb" data-k="e">Editar</button><button class="mb" data-k="d">Baixar</button><button class="mb d" data-k="t">Lixeira</button><button class="mb p" data-k="c">Fechar</button></span></div>`;
+    const q=k=>box.querySelector(`[data-k=${k}]`);q('p').onclick=()=>go(-1);q('n').onclick=()=>go(1);q('c').onclick=close;q('d').onclick=()=>dlNode(n);
+    q('e').onclick=()=>{close();openApp('img',{id:n.id})};
+    q('t').onclick=async()=>{n.trashed=1;n.origParent=n.parent;await dbPut(n);items.splice(idx,1);toast('Movido para a lixeira');if(!items.length){close();draw();return}if(idx>=items.length)idx=0;draw();show()}}
+   document.addEventListener('keydown',kd);m.addEventListener('pointerdown',e=>{if(e.target===m)close()});show()}
+  load()},
+ player(b,W,p){
+  let list=[],cur=-1,url=null,rep=false;
+  b.innerHTML=`<div class="pl"><div class="fbar"><button class="mb p" data-a="imp">${ICONS.up} Importar mídia</button><button class="mb" data-a="rep">Repetir: não</button><input type="file" accept="audio/*,video/*" multiple class="hidden"></div><div class="plstage"><div class="muted2">Escolha uma música ou vídeo na lista.</div></div><div class="plist"></div></div>`;
+  const st=b.querySelector('.plstage'),pl=b.querySelector('.plist'),fi=b.querySelector('input[type=file]');
+  const load=async(want)=>{const N=await dbAll();list=N.filter(n=>n.type==='file'&&!n.trashed&&n.blob&&(isAud(n)||isVid(n))).sort((a,c)=>a.name.localeCompare(c.name));drawList();if(want){const i=list.findIndex(n=>n.id===want);if(i>=0)play(i)}};
+  W.load=pp=>load(pp&&pp.id);
+  function drawList(){pl.innerHTML=list.length?list.map((n,i)=>`<div class="fi" data-i="${i}" style="${i===cur?'background:rgba(167,139,250,.22)':''}"><div class="fic">${isVid(n)?ICONS.play:ICONS.music}</div><div class="nm"><b>${esc(n.name)}</b><small>${isVid(n)?'Vídeo':'Áudio'} · ${fmt(n.size||0)}</small></div></div>`).join(''):'<div class="empty">Nenhuma música ou vídeo ainda.<br>Toque em Importar mídia (até 60 MB por arquivo).</div>';pl.querySelectorAll('.fi').forEach(el=>el.onclick=()=>play(+el.dataset.i))}
+  function play(i){cur=i;const n=list[i];if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(typed(n));const v=isVid(n),tag=v?'video':'audio';
+   st.innerHTML=`<div class="pt">${esc(n.name)}</div><${tag} controls autoplay playsinline class="pm"></${tag}>`;const el=st.querySelector('.pm');el.src=url;
+   el.onended=()=>{if(cur<list.length-1)play(cur+1);else if(rep)play(0)};el.onerror=()=>toast('Não consegui reproduzir este formato.');
+   const pr=el.play();if(pr&&pr.catch)pr.catch(()=>{});drawList()}
+  b.querySelector('[data-a=imp]').onclick=()=>fi.click();
+  b.querySelector('[data-a=rep]').onclick=e=>{rep=!rep;e.target.textContent='Repetir: '+(rep?'sim':'não')};
+  fi.onchange=async()=>{const n=await importFiles([...fi.files],'Mídia');if(n)toast(n+' arquivo(s) importado(s)');load()};
+  load(p&&p.id)},
+ img(b,W,p){
+  let node=null,base=null,crop=null,cropMode=false,drag=null;const F0={br:100,co:100,sa:100,bl:0,gr:0,se:0};let F={...F0};
+  const okF=(()=>{try{return 'filter' in document.createElement('canvas').getContext('2d')}catch(_e){return false}})();
+  const SL=[['br','Brilho',0,200],['co','Contraste',0,200],['sa','Saturação',0,200],['bl','Desfoque',0,10],['gr','Preto e branco',0,100],['se','Sépia',0,100]];
+  b.innerHTML=`<div class="ie"><div class="fbar"><button class="mb" data-a="open">Abrir</button><button class="mb p" data-a="save">Salvar cópia</button><button class="mb" data-a="dl">Baixar</button><span class="en"></span></div><div class="iew"><canvas class="iev"></canvas><div class="iph">Abra uma imagem para editar.</div></div><div class="iet"><div class="row"><button class="mb" data-t="l">↺ Girar</button><button class="mb" data-t="r">↻ Girar</button><button class="mb" data-t="h">Espelhar ↔</button><button class="mb" data-t="v">Espelhar ↕</button><button class="mb" data-a="crop">Cortar</button><button class="mb" data-a="rst">Restaurar</button></div><div class="row cropbar hidden"><span style="color:var(--mut);font-size:13px">Arraste sobre a imagem para escolher a área.</span><button class="mb p" data-a="cok">Aplicar corte</button><button class="mb" data-a="cno">Cancelar</button></div>${okF?SL.map(s=>`<div class="sl"><span>${s[1]}</span><input type="range" min="${s[2]}" max="${s[3]}" value="${F0[s[0]]}" data-f="${s[0]}"><span class="sv" data-v="${s[0]}">${F0[s[0]]}</span></div>`).join(''):'<p style="color:var(--mut);font-size:13px">Este navegador não aplica filtros em imagens. Girar, espelhar e cortar funcionam.</p>'}</div></div>`;
+  const cv=b.querySelector('.iev'),wrap=b.querySelector('.iew'),en=b.querySelector('.en'),ph=b.querySelector('.iph'),cb=b.querySelector('.cropbar');
+  const fstr=k=>`brightness(${F.br}%) contrast(${F.co}%) saturate(${F.sa}%) blur(${(F.bl*(k||1)).toFixed(2)}px) grayscale(${F.gr}%) sepia(${F.se}%)`;
+  function render(){if(!base){cv.style.display='none';ph.style.display='';return}ph.style.display='none';cv.style.display='';
+   const mw=Math.max(60,wrap.clientWidth-12),mh=Math.max(60,wrap.clientHeight-12),s=Math.min(1,mw/base.width,mh/base.height);
+   cv.width=Math.max(1,Math.round(base.width*s));cv.height=Math.max(1,Math.round(base.height*s));const x=cv.getContext('2d');
+   if(okF)x.filter=fstr(1);x.drawImage(base,0,0,cv.width,cv.height);if(okF)x.filter='none';
+   if(cropMode&&crop&&crop.w>1&&crop.h>1){x.fillStyle='rgba(8,4,15,.62)';x.fillRect(0,0,cv.width,cv.height);x.save();x.beginPath();x.rect(crop.x,crop.y,crop.w,crop.h);x.clip();if(okF)x.filter=fstr(1);x.drawImage(base,0,0,cv.width,cv.height);x.restore();x.strokeStyle='#c4b5fd';x.lineWidth=2;x.strokeRect(crop.x,crop.y,crop.w,crop.h)}
+   en.textContent=(node?node.name:'')+(base?` · ${base.width}×${base.height}`:'')}
+  if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(!b.isConnected){ro.disconnect();return}render()});ro.observe(wrap)}
+  async function open(n){if(!n||n.type!=='file'||!n.blob)return;const u=URL.createObjectURL(typed(n));const im=new Image();
+   try{await new Promise((res,rej)=>{im.onload=res;im.onerror=()=>rej(new Error('x'));im.src=u})}catch(_e){URL.revokeObjectURL(u);toast('Não consegui abrir esta imagem');return}
+   const k=Math.min(1,2048/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+   node=n;base=c;crop=null;cropMode=false;cb.classList.add('hidden');resetF();W.el.querySelector('.t').textContent='Editor de imagem — '+n.name;render()}
+  function resetF(){F={...F0};b.querySelectorAll('[data-f]').forEach(r=>{r.value=F0[r.dataset.f];b.querySelector(`[data-v=${r.dataset.f}]`).textContent=F0[r.dataset.f]})}
+  W.load=async pp=>{if(pp&&pp.id){const N=await dbAll();open(N.find(n=>n.id===pp.id))}};
+  b.querySelectorAll('[data-f]').forEach(r=>r.oninput=()=>{F[r.dataset.f]=+r.value;b.querySelector(`[data-v=${r.dataset.f}]`).textContent=r.value;render()});
+  function xf(kind){if(!base)return;const w=base.width,h=base.height,c=document.createElement('canvas');let x;
+   if(kind==='l'||kind==='r'){c.width=h;c.height=w;x=c.getContext('2d');x.translate(kind==='r'?h:0,kind==='r'?0:w);x.rotate(kind==='r'?Math.PI/2:-Math.PI/2)}
+   else{c.width=w;c.height=h;x=c.getContext('2d');if(kind==='h'){x.translate(w,0);x.scale(-1,1)}else{x.translate(0,h);x.scale(1,-1)}}
+   x.drawImage(base,0,0);base=c;crop=null;render()}
+  b.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>xf(x.dataset.t));
+  const pt=e=>{const r=cv.getBoundingClientRect();return {x:Math.max(0,Math.min(cv.width,(e.clientX-r.left)*cv.width/r.width)),y:Math.max(0,Math.min(cv.height,(e.clientY-r.top)*cv.height/r.height))}};
+  cv.addEventListener('pointerdown',e=>{if(!cropMode||!base)return;drag=pt(e);crop={x:drag.x,y:drag.y,w:0,h:0};try{cv.setPointerCapture(e.pointerId)}catch(_e){}render()});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const q=pt(e);crop={x:Math.min(drag.x,q.x),y:Math.min(drag.y,q.y),w:Math.abs(q.x-drag.x),h:Math.abs(q.y-drag.y)};render()});
+  const endDrag=()=>{drag=null};cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+  b.querySelector('[data-a=crop]').onclick=()=>{if(!base)return;cropMode=true;crop=null;cb.classList.remove('hidden');render()};
+  b.querySelector('[data-a=cno]').onclick=()=>{cropMode=false;crop=null;cb.classList.add('hidden');render()};
+  b.querySelector('[data-a=cok]').onclick=()=>{if(!crop||crop.w<6||crop.h<6){toast('Arraste sobre a imagem para escolher a área.');return}const k=base.width/cv.width,c=document.createElement('canvas');c.width=Math.max(1,Math.round(crop.w*k));c.height=Math.max(1,Math.round(crop.h*k));c.getContext('2d').drawImage(base,crop.x*k,crop.y*k,crop.w*k,crop.h*k,0,0,c.width,c.height);base=c;crop=null;cropMode=false;cb.classList.add('hidden');render()};
+  b.querySelector('[data-a=rst]').onclick=()=>{if(node)open(node);else toast('Nada para restaurar.')};
+  async function exportBlob(){const c=document.createElement('canvas');c.width=base.width;c.height=base.height;const x=c.getContext('2d'),k=base.width/Math.max(1,cv.width);
+   const png=/\.png$/i.test(node.name),type=png?'image/png':'image/jpeg';if(!png){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
+   if(okF)x.filter=fstr(k);x.drawImage(base,0,0);if(okF)x.filter='none';
+   const blob=await new Promise(r=>c.toBlob(r,type,.92));return {blob,type,png}}
+  const outName=(n,png)=>{const d=n.name.lastIndexOf('.'),base=d>0?n.name.slice(0,d):n.name;return base+'-editado.'+(png?'png':'jpg')};
+  b.querySelector('[data-a=save]').onclick=async()=>{if(!base)return toast('Abra uma imagem primeiro.');const {blob,type,png}=await exportBlob();if(!blob)return toast('Não consegui gerar a imagem.');
+   const N=await dbAll(),par=N.find(x=>x.id===node.parent&&!x.trashed)||node.parent==='root'?node.parent:'root';const name=uniqName(N,par,outName(node,png));
+   try{const nn=FSX.mk(par,name,'file',blob);nn.mime=type;nn.size=blob.size;await dbPut(nn);toast('Salvo como '+name)}catch(_e){toast('Sem espaço para salvar.')}};
+  b.querySelector('[data-a=dl]').onclick=async()=>{if(!base)return toast('Abra uma imagem primeiro.');const {blob,png}=await exportBlob();if(!blob)return;const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=outName(node,png);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)};
+  b.querySelector('[data-a=open]').onclick=async()=>{const N=await dbAll(),im=N.filter(n=>n.type==='file'&&!n.trashed&&n.blob&&isImg(n));const m=modal('<h3>Abrir imagem</h3><div id="pl"></div><div class="mbtns"><button class="mb" data-k="c">Cancelar</button></div>');const l=m.querySelector('#pl');if(!im.length)l.innerHTML='<p style="color:var(--mut)">Nenhuma imagem ainda. Importe fotos na Galeria ou no app Arquivos.</p>';im.forEach(n=>{const bt=document.createElement('button');bt.className='sitem';bt.style.width='100%';bt.innerHTML=ICONS.pic+'<span>'+esc(FSX.path(N,n.parent)+'/'+n.name)+'</span>';bt.onclick=()=>{m.remove();open(n)};l.append(bt)});m.querySelector('[data-k=c]').onclick=()=>m.remove()};
+  render();if(p&&p.id)W.load(p)},
+ sys(b){
+  const draw=async()=>{const N=await dbAll(),fs=N.filter(n=>n.type==='file'&&!n.trashed),used=N.reduce((s,n)=>s+(n.size||0),0);let q=0,pers=null;try{q=(await navigator.storage.estimate()).quota||0}catch(_e){}try{pers=await navigator.storage.persisted()}catch(_e){}
+   const lb=cfg.lastBackup?new Date(cfg.lastBackup).toLocaleString('pt-BR'):'nunca';const old=!cfg.lastBackup||Date.now()-cfg.lastBackup>7*864e5;
+   b.innerHTML=`<div class="pad pf"><h3 style="margin:0 0 8px">Armazenamento</h3><p style="color:var(--mut);margin:0 0 6px">${fs.length} arquivo(s) · ${fmt(used)} usados${q?` de ~${fmt(q)} disponíveis no navegador`:''}</p>
+   <p style="margin:0 0 6px">Proteção contra limpeza automática: <b>${pers===null?'não sei informar':pers?'ativada':'desativada'}</b></p>${pers===false?'<button class="mb" id="per">Pedir proteção ao navegador</button>':''}
+   <h3 style="margin:18px 0 6px">Backup</h3><p style="color:${old?'#fbbf24':'var(--mut)'};margin:0 0 8px">Último backup: <b>${lb}</b>${old?' — faça um agora para não perder seus arquivos.':''}</p>
+   <div class="row"><button class="mb p" id="bk">Exportar backup</button><button class="mb" id="rs">Restaurar backup</button><input type="file" id="rf" class="hidden"></div>
+   <p style="color:var(--mut);font-size:12px">O backup é um arquivo único com seus arquivos, perfil e configurações (sem a senha). Guarde fora do navegador, por exemplo no Google Drive.</p>
+   <h3 style="margin:18px 0 6px">Instalar como app</h3><div id="inst"></div>
+   <h3 style="margin:18px 0 6px">Versão</h3><p style="color:var(--mut);margin:0">CyberDex 5.0</p></div>`;
+   const inst=b.querySelector('#inst');
+   if(isStandalone())inst.innerHTML='<p style="margin:0">Você já está usando o CyberDex como app. ✓</p>';
+   else{inst.innerHTML='<p style="color:var(--mut);margin:0 0 8px">Abre em tela cheia, com ícone na tela inicial, e carrega mais rápido.</p><button class="mb p" id="ib">Instalar o CyberDex</button>';
+    inst.querySelector('#ib').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();try{await deferredInstall.userChoice}catch(_e){}deferredInstall=null;draw()}else modal('<h3>Instalar o CyberDex</h3><p style="color:var(--mut)">No <b>Chrome</b>: toque no menu ⋮ e em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).<br><br>No <b>Samsung Internet</b>: menu ≡, depois <b>Adicionar página a</b> e <b>Tela inicial</b>.<br><br>Se a opção não aparecer, abra o link do CyberDex direto no navegador e tente de novo.</p><div class="mbtns"><button class="mb p" data-k="c">Entendi</button></div>').querySelector('[data-k=c]').onclick=ev=>ev.target.closest('.modal').remove()}}
+   const per=b.querySelector('#per');if(per)per.onclick=async()=>{let ok=false;try{ok=await navigator.storage.persist()}catch(_e){}toast(ok?'Proteção ativada!':'O navegador não liberou. Instalar o app costuma ajudar.');draw()};
+   b.querySelector('#bk').onclick=async()=>{const bt=b.querySelector('#bk');bt.disabled=true;bt.textContent='Gerando...';try{const r=await buildBackup();await parseBackup(r.blob);const u=URL.createObjectURL(r.blob),a=document.createElement('a'),d=new Date().toISOString().slice(0,10);a.href=u;a.download=`cyberdex-backup-${me}-${d}.cdxbak`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);cfg.lastBackup=Date.now();saveCfg();toast(`Backup criado: ${r.files} arquivo(s), ${fmt(r.blob.size)}`)}catch(e){toast('Falhou: '+(e.message||'erro ao gerar o backup'))}draw()};
+   const rf=b.querySelector('#rf');b.querySelector('#rs').onclick=()=>rf.click();rf.onchange=async()=>{const f=rf.files[0];rf.value='';if(f)await restoreBackup(f)}};
+  draw();document.addEventListener('cdx-install',()=>{if(b.isConnected)draw()})},
+
  store(b,W){
   const inst=()=>cfg.installed||(cfg.installed=[]);let busy={};
   const row=s=>{const on=inst().includes(s.id),sc=(cfg.scores||{})[s.id];return `<div class="fi" style="cursor:default"><div class="ib" style="background:linear-gradient(135deg,${s.c},${s.c}99);flex:none">${ICONS[s.i]}</div><div class="nm"><b>${esc(s.n)} <span class="badge2">${s.kind}</span></b><small>${esc(s.desc)}${sc&&sc.best!==null?` · Recorde: ${sc.best} ${s.unit||''}`:''}</small></div>${busy[s.id]?'<button class="mb" disabled>Instalando...</button>':on?`<button class="mb p" data-o="${s.id}">Abrir</button><button class="mb" data-r="${s.id}">Remover</button>`:`<button class="mb p" data-i="${s.id}">Instalar</button>`}</div>`};
@@ -418,8 +605,9 @@ const RENDER={
   async function addFiles(list){let rejected=0;for(const f of list){if(f.size>60*1048576){rejected++;continue}try{await dbPut({id:nid(),user:me,parent:cwd,name:uniq(cwd,f.name),type:'file',blob:f,mime:f.type,size:f.size,created:Date.now(),trashed:0})}catch{toast('Sem espaço para '+f.name);break}}if(rejected)toast('Arquivos acima de 60 MB foram ignorados.');await load()}
   function open(n){
    if(n.type==='dir'){cwd=n.id;draw();return}
-   if(isImg(n)){const u=URL.createObjectURL(n.blob),m=modal(`<h3>${esc(n.name)}</h3><img src="${u}" style="width:100%;border-radius:10px"><div class="mbtns"><button class="mb" data-k="d">Baixar</button><button class="mb p" data-k="c">Fechar</button></div>`);m.querySelector('[data-k=c]').onclick=()=>{m.remove();URL.revokeObjectURL(u)};m.querySelector('[data-k=d]').onclick=()=>dl(n);return}
+   if(isImg(n)){const u=URL.createObjectURL(n.blob),m=modal(`<h3>${esc(n.name)}</h3><img src="${u}" style="width:100%;border-radius:10px"><div class="mbtns"><button class="mb" data-k="e">Editar</button><button class="mb" data-k="d">Baixar</button><button class="mb p" data-k="c">Fechar</button></div>`);m.querySelector('[data-k=c]').onclick=()=>{m.remove();URL.revokeObjectURL(u)};m.querySelector('[data-k=e]').onclick=()=>{m.remove();URL.revokeObjectURL(u);openApp('img',{id:n.id})};m.querySelector('[data-k=d]').onclick=()=>dl(n);return}
    if(isTxt(n)){n.blob.text().then(t=>{const m=modal(`<h3>${esc(n.name)}</h3><textarea>${esc(t)}</textarea><div class="mbtns"><button class="mb" data-k="c">Fechar</button><button class="mb" data-k="e">Abrir no Editor</button><button class="mb p" data-k="s">Salvar</button></div>`);m.querySelector('[data-k=c]').onclick=()=>m.remove();m.querySelector('[data-k=e]').onclick=()=>{m.remove();openApp('code',{id:n.id})};m.querySelector('[data-k=s]').onclick=async()=>{const bl=new Blob([m.querySelector('textarea').value],{type:n.mime||'text/plain'});n.blob=bl;n.size=bl.size;await save(n);m.remove();toast('Salvo')}});return}
+   if(isAud(n)||isVid(n)){openApp('player',{id:n.id});return}
    const m=modal(`<h3>${esc(n.name)}</h3><p style="color:var(--mut)">${fmt(n.size)} · sem visualizador para este tipo ainda.</p><div class="mbtns"><button class="mb" data-k="c">Fechar</button><button class="mb p" data-k="d">Baixar</button></div>`);m.querySelector('[data-k=c]').onclick=()=>m.remove();m.querySelector('[data-k=d]').onclick=()=>dl(n)}
   function dl(n){const u=URL.createObjectURL(n.blob),a=document.createElement('a');a.href=u;a.download=n.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
   async function rename(n){const v=await ask('Renomear',n.name,'Salvar');if(v){n.name=uniq(n.parent,v.replace(/[\/]/g,'-'),n.id);await save(n)}}
@@ -467,9 +655,9 @@ const RENDER={
   b.querySelector('#cp').onclick=async()=>{const U=users(),r=U[me],o=b.querySelector('#o').value,nw=b.querySelector('#n').value;if(r.h!==await hash(o,r.s))return toast('Senha atual incorreta');if(nw.length<6)return toast('A nova senha precisa de 6+ caracteres');r.s=salt();r.h=await hash(nw,r.s);LS.set('cdx_users',U);toast('Senha alterada');draw()};
   b.querySelector('#del').onclick=async()=>{if(!await confirmBox('Apagar conta?','Seus arquivos, perfil e configurações serão apagados deste aparelho. Não tem volta.','Apagar tudo'))return;const all=await dbAll();for(const n of all)await dbDel(n.id);const U=users();delete U[me];LS.set('cdx_users',U);localStorage.removeItem('cdx_cfg_'+me);logout();toast('Conta apagada')}};
   draw()},
- about(b){b.innerHTML=`<div class="pad"><div class="logo"><b>${ICONS.term}</b>CyberDex</div><p class="sub">Versão 4.0 · seu desktop dentro do celular</p>
+ about(b){b.innerHTML=`<div class="pad"><div class="logo"><b>${ICONS.term}</b>CyberDex</div><p class="sub">Versão 5.0 · seu desktop dentro do celular</p>
  <p>Olá, <b>${me}</b>! Você está num desktop que roda no navegador. Abra o <b>menu</b> embaixo à esquerda, arraste as janelas pela barra de título e use o <b>touchpad</b> (botão da setinha na barra) para mover o cursor como num computador.</p>
- <p style="color:var(--mut)">Novidades da 4.0: Loja de apps com 5 jogos (Cobrinha, 2048, Memória, Tetris, Campo minado) e 2 apps (Calculadora, Cronômetro). Em breve: galeria, player, editor de imagem e backup.</p></div>`},
+ <p style="color:var(--mut)">Novidades da 5.0: Galeria, Player de música e vídeo, Editor de imagem, backup e restauração (app Armazenamento e backup) e instalação como app. Faça um backup de vez em quando!</p></div>`},
  note(b){b.innerHTML='<textarea class="note" placeholder="Escreva aqui. Salva sozinho."></textarea>';const t=b.firstChild;t.value=cfg.notes||'';t.oninput=()=>{cfg.notes=t.value;saveCfg()}},
  set(b){
   const draw=()=>{b.innerHTML=`<div class="pad set"><h3>Papel de parede</h3><div class="wgrid">${WALLS.map((w,i)=>`<div class="wp ${!cfg.photo&&cfg.wall===i?'sel':''}" data-w="${i}" style="background:${w[1]}" title="${w[0]}"></div>`).join('')}</div>
@@ -502,11 +690,11 @@ const RENDER={
    case 'pwd':return FSX.path(N,cwd)||'/';
    case 'whoami':return me;
    case 'date':return new Date().toString();
-   case 'uname':return 'CyberDex 4.0 (navegador) web-x64';
+   case 'uname':return 'CyberDex 5.0 (navegador) web-x64';
    case 'echo':return a.join(' ');
    case 'history':return hist.map((h,i)=>(i+1)+'  '+h).join('\n');
    case 'clear':out.textContent='';return null;
-   case 'neofetch':{const used=N.reduce((s,n)=>s+(n.size||0),0);return `   ,--.     ${me}@cyberdex\n  / ,. \\    OS: CyberDex 4.0\n  \\ '' /    Host: seu navegador\n   '--'     Tema: Roxo Cyber\n            Arquivos: ${N.filter(n=>!n.trashed&&n.type==='file').length} (${fmt(used)})\n            Janelas: ${wins.length}`}
+   case 'neofetch':{const used=N.reduce((s,n)=>s+(n.size||0),0);return `   ,--.     ${me}@cyberdex\n  / ,. \\    OS: CyberDex 5.0\n  \\ '' /    Host: seu navegador\n   '--'     Tema: Roxo Cyber\n            Arquivos: ${N.filter(n=>!n.trashed&&n.type==='file').length} (${fmt(used)})\n            Janelas: ${wins.length}`}
    case 'df':{const used=N.reduce((s,n)=>s+(n.size||0),0);let q=0;try{q=(await navigator.storage.estimate()).quota||0}catch(_e){}return `Usado: ${fmt(used)}`+(q?` de ~${fmt(q)} (limite do navegador)`:'')}
    case 'ls':{const targets=r.length?r:['.'];let o=[];for(const p of targets){const n=need(FSX.resolve(N,cwd,p),p);if(targets.length>1&&n.type==='dir')o.push(p+':');if(n.type==='file'){o.push(n.name);continue}const ks=sub(n);o.push(f.includes('l')?ks.map(k=>`${k.type==='dir'?'d':'-'}  ${String(k.type==='dir'?sub(k).length+' itens':fmt(k.size)).padStart(10)}  ${new Date(k.created).toLocaleDateString('pt-BR')}  ${k.name}${k.type==='dir'?'/':''}`).join('\n')||'(vazia)':ks.map(k=>k.name+(k.type==='dir'?'/':'')).join('   ')||'(vazia)')}return o.join('\n')}
    case 'cd':{const n=need(FSX.resolve(N,cwd,r[0]||'~'),r[0]);if(n.type!=='dir')throw new Error(r[0]+': não é uma pasta');cwd=n.id;return null}
@@ -542,7 +730,7 @@ const RENDER={
    if(e.key==='ArrowDown'&&hist.length){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||'';e.preventDefault();return}
    if(e.key!=='Enter'||busy)return;const raw=inp.value.trim();inp.value='';if(!raw)return;hist.push(raw);hi=hist.length;pr(`${ps.textContent} ${raw}`);busy=true;await run(raw);busy=false});
   b.onclick=()=>inp.focus();
-  initFs().then(dbAll).then(x=>{N=x;prompt();pr('CyberDex Terminal 4.0 — digite help');setTimeout(()=>inp.focus(),50)})}
+  initFs().then(dbAll).then(x=>{N=x;prompt();pr('CyberDex Terminal 5.0 — digite help');setTimeout(()=>inp.focus(),50)})}
 };
 
 /* ---------- clock ---------- */
@@ -567,6 +755,6 @@ $('#pl').onclick=()=>click();$('#pr').onclick=()=>click(true);
 $('#pd').onclick=()=>{dragMode=!dragMode;$('#pd').classList.toggle('on',dragMode)};
 
 /* ---------- start ---------- */
-if('serviceWorker' in navigator){/* v5.0 */}
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 const s=sessionStorage.getItem('cdx_s');if(s&&users()[s])enter(s,false);
 </script></body></html>
