@@ -796,6 +796,6 @@ $('#pd').onclick=()=>{dragMode=!dragMode;$('#pd').classList.toggle('on',dragMode
 
 /* ---------- start ---------- */
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
-const s=localStorage.getItem('cdx_s')||sessionStorage.getItem('cdx_s');if(s&&users()[s])enter(s,false);
+const U0=users(),saved=localStorage.getItem('cdx_s')||sessionStorage.getItem('cdx_s');const s=saved&&U0[saved]?saved:(localStorage.getItem('cdx_logout')==='1'?null:Object.keys(U0).sort((a,b)=>(U0[b].created||0)-(U0[a].created||0))[0]);if(s&&U0[s]){localStorage.setItem('cdx_s',s);enter(s,false);}
 </script>
 </div></body></html>
